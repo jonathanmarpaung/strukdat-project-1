@@ -10,7 +10,7 @@ void initializeUserList(UserList& list) {
 void destroyUserList(UserList& list) {
   UserAddress temp;
 
-  if(!isUserListEmpty(list)) {
+  while(!isUserListEmpty(list)) {
     removeFirstUser(list, temp);
     delete temp;
   }
