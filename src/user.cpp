@@ -182,6 +182,8 @@ void removeFirstUser(UserList& list, UserAddress& out) {
 void removeLastUser(UserList& list, UserAddress& out) {
   UserAddress user;
 
+  out = nullptr;
+
   if (!isUserListEmpty(list)) {
     user = list.last;
 
@@ -200,6 +202,8 @@ void removeLastUser(UserList& list, UserAddress& out) {
 
 void removeAfterUser(UserList& list, UserAddress target, UserAddress& out) {
   UserAddress user;
+
+  out = nullptr;
 
   if (!isUserListEmpty(list) && target != nullptr && target->next != nullptr) {
     user = target->next;
