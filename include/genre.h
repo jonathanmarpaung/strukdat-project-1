@@ -1,8 +1,9 @@
 #ifndef INCLUDE_GENRE_H
 #define INCLUDE_GENRE_H
 
-#include "song.h"
 #include <string>
+
+#include "song.h"
 
 struct GenreElement;
 typedef GenreElement* GenreAddress;
@@ -100,7 +101,8 @@ void insertGenreLast(GenreList& list, GenreAddress new_genre);
  * I.S : genre list dan genre element baru
  * F.S : genre element ditambahkan setelah genre yang ditargetkan
  */
-void insertGenreAfter(GenreList& list, GenreAddress target, GenreAddress new_genre);
+void insertGenreAfter(GenreList& list, GenreAddress target,
+                      GenreAddress new_genre);
 
 /**
  * Mengeluarkan genre di posisi pertama dari list
@@ -122,9 +124,9 @@ void removeLastGenre(GenreList& list, GenreAddress& out);
  * Mengeluarkan genre dari list dimana posisinya terletak setelah genre
  * yang ditargetkan
  * I.S : genre list, genre yang ditargetkan, dan "renfrensi" ke lokasi genre
- * F.S : genre dengan posisi setelah dari genre yang ditargetkan sudah di keluarkan
- *       dari list
+ * F.S : genre dengan posisi setelah dari genre yang ditargetkan sudah di
+ * keluarkan dari list
  */
 void removeAfterGenre(GenreList& list, GenreAddress target, GenreAddress& out);
 
-#endif // INCLUDE_GENRE_H
+#endif  // INCLUDE_GENRE_H

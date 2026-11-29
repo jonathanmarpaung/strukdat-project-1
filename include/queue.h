@@ -56,4 +56,4 @@ void enqueue(Queue& queue, QueueAddress new_queue);
  */
 QueueAddress dequeue(Queue& queue);
 
-#endif // INCLUDE_QUEUE_H
+#endif  // INCLUDE_QUEUE_H

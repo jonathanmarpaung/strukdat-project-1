@@ -12,7 +12,7 @@ struct UserInfoType {
   std::string username;
   std::string name;
   std::string type;
-  };
+};
 
 struct UserElement {
   UserInfoType info;
@@ -69,7 +69,8 @@ bool doesUserExist(UserList list, std::string username);
  * Membuat user element baru dan akan memberikan hasil dalam
  * UserAddress.
  */
-UserAddress createUserElement(std::string username, std::string name, std::string type);
+UserAddress createUserElement(std::string username, std::string name,
+                              std::string type);
 
 /**
  * Mengubah tipe pada sebuah user
@@ -143,9 +144,9 @@ void removeLastUser(UserList& list, UserAddress& out);
  * Mengeluarkan user dari list dimana posisinya terletak setelah user
  * yang ditargetkan
  * I.S : user list, user yang ditargetkan, dan "renfrensi" ke lokasi user
- * F.S : user dengan posisi setelah dari user yang ditargetkan sudah di keluarkan
- *       dari list
+ * F.S : user dengan posisi setelah dari user yang ditargetkan sudah di
+ * keluarkan dari list
  */
 void removeAfterUser(UserList& list, UserAddress target, UserAddress& out);
 
-#endif // INCLUDE_USER_H_
+#endif  // INCLUDE_USER_H_

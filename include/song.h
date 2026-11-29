@@ -90,7 +90,8 @@ SongAddress searchSong(SongList list, std::string id);
  * Membuat song node dari informasi yang diberikan dan akan mengembalikannya
  * sebagai song address.
  */
-SongAddress createSongNode(std::string id, std::string title, std::string artist, int duration);
+SongAddress createSongNode(std::string id, std::string title,
+                           std::string artist, int duration);
 
 /**
  * Menambahkan song node baru di node tree
@@ -107,7 +108,8 @@ void insertSongNode(SongAddress& node, SongAddress new_song);
  * I.S : song list, id, judul, artist, dan durasi
  * F.S : song baru telah ditambahkan ke list
  */
-void addSong(SongList& list, std::string id, std::string title, std::string artist, int duration);
+void addSong(SongList& list, std::string id, std::string title,
+             std::string artist, int duration);
 
 /**
  * Menemuan song node dengan id terendah yang ada di tree
@@ -152,4 +154,4 @@ void updateSongTitle(SongList& list, std::string id, std::string new_title);
  */
 void updateSongDuration(SongList& list, std::string id, int new_duration);
 
-#endif // INCLUDE_SONG_H_
+#endif  // INCLUDE_SONG_H_

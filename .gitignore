@@ -5,6 +5,7 @@ obj/
 CMakeFiles/
 .cache/
 vendor/googletest/
+.vs/
 
 # Files
 CMakeCache.txt
