@@ -9,8 +9,8 @@ bool isQueueEmpty(Queue queue) {
   return queue.head == nullptr && queue.tail == nullptr;
 }
 
-QueueAddress frontQueue(Queue queue) {
-  return queue.head;
+QueueAddress frontQueue(Queue queue) { 
+  return queue.head; 
 }
 
 int sizeQueue(Queue queue) {
@@ -20,7 +20,7 @@ int sizeQueue(Queue queue) {
   counter = 0;
   current = queue.head;
 
-  while(current != nullptr) {
+  while (current != nullptr) {
     counter = counter + 1;
     current = current->next;
   }
@@ -32,7 +32,7 @@ void enqueue(Queue& queue, QueueAddress new_queue) {
   new_queue->next = nullptr;
   new_queue->prev = nullptr;
 
-  if(isQueueEmpty(queue)) {
+  if (isQueueEmpty(queue)) {
     queue.head = new_queue;
     queue.tail = new_queue;
   } else {
@@ -47,10 +47,10 @@ QueueAddress dequeue(Queue& queue) {
 
   front = frontQueue(queue);
 
-  if(!isQueueEmpty(queue)) {
+  if (!isQueueEmpty(queue)) {
     queue.head = queue.head->next;
 
-    if(queue.head == nullptr) {
+    if (queue.head == nullptr) {
       queue.tail = nullptr;
     } else {
       queue.head->prev = nullptr;

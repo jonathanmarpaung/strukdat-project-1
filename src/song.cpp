@@ -126,7 +126,7 @@ SongAddress findMinSongNode(SongAddress node) {
     }
   }
 
-  return node;
+  return min_node;
 }
 
 SongAddress deleteSongNode(SongAddress& node, std::string id) {
@@ -154,9 +154,9 @@ SongAddress deleteSongNode(SongAddress& node, std::string id) {
         node = node->right;
         delete temp;
       } else {
-        temp = findMinSongNode(node->right);
+        temp = findMinSongNode(node->left);
         node->info = temp->info;
-        node->right = deleteSongNode(node->right, id);
+        node->left = deleteSongNode(node->left, node->info.id);
       }
     }
   }

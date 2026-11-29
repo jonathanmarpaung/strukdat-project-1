@@ -2,7 +2,9 @@
 
 #include <iostream>
 
-void initializeGenreList(GenreList& list) { list.first = nullptr; }
+void initializeGenreList(GenreList& list) { 
+  list.first = nullptr; 
+}
 
 void destroyGenreList(GenreList& list) {
   GenreAddress temp;
@@ -109,7 +111,8 @@ void insertGenreLast(GenreList& list, GenreAddress new_genre) {
   }
 }
 
-void insertGenreAfter(GenreList& list, GenreAddress target, GenreAddress new_genre) {
+void insertGenreAfter(GenreList& list, GenreAddress target,
+                      GenreAddress new_genre) {
   GenreAddress current;
 
   current = list.first;
