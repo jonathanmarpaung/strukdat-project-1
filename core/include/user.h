@@ -1,5 +1,5 @@
-#ifndef INCLUDE_USER_H_
-#define INCLUDE_USER_H_
+#ifndef CORE_INCLUDE_USER_H_
+#define CORE_INCLUDE_USER_H_
 
 // NOTE: Implementasi user menggunakan double linked list
 
@@ -149,4 +149,4 @@ void removeLastUser(UserList& list, UserAddress& out);
  */
 void removeAfterUser(UserList& list, UserAddress target, UserAddress& out);
 
-#endif  // INCLUDE_USER_H_
+#endif  // CORE_INCLUDE_USER_H_

@@ -1,23 +1,2 @@
-# Folders
+# Folder to exclude
 build/
-bin/
-obj/
-CMakeFiles/
-.cache/
-vendor/googletest/
-.vs/
-
-# Files
-CMakeCache.txt
-cmake_install.cmake
-compile_commands.json
-Makefile
-*.o
-*.obj
-*.exe
-*.out
-*.app
-*.depend
-*.layout
-*.cbp.mak
-.DS_Store

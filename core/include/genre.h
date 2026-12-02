@@ -1,9 +1,7 @@
-#ifndef INCLUDE_GENRE_H
-#define INCLUDE_GENRE_H
+#ifndef CORE_INCLUDE_GENRE_H_
+#define CORE_INCLUDE_GENRE_H_
 
 #include <string>
-
-#include "song.h"
 
 struct GenreElement;
 typedef GenreElement* GenreAddress;
@@ -129,4 +127,4 @@ void removeLastGenre(GenreList& list, GenreAddress& out);
  */
 void removeAfterGenre(GenreList& list, GenreAddress target, GenreAddress& out);
 
-#endif  // INCLUDE_GENRE_H
+#endif  // CORE_INCLUDE_GENRE_H_

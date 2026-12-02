@@ -1,5 +1,5 @@
-#ifndef INCLUDE_QUEUE_H
-#define INCLUDE_QUEUE_H
+#ifndef CORE_INCLUDE_QUEUE_H_
+#define CORE_INCLUDE_QUEUE_H_
 
 struct QueueElement;
 typedef QueueElement* QueueAddress;
@@ -56,4 +56,4 @@ void enqueue(Queue& queue, QueueAddress new_queue);
  */
 QueueAddress dequeue(Queue& queue);
 
-#endif  // INCLUDE_QUEUE_H
+#endif  // CORE_INCLUDE_QUEUE_H_

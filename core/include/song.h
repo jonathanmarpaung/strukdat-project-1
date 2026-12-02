@@ -1,5 +1,5 @@
-#ifndef INCLUDE_SONG_H
-#define INCLUDE_SONG_H
+#ifndef CORE_INCLUDE_SONG_H_
+#define CORE_INCLUDE_SONG_H_
 
 // NOTE: Implementasi song menggunakan binary tree
 // NOTE: Implementasi binary tree akan disimiliarkan dengan SLL dan DLL
@@ -154,4 +154,4 @@ void updateSongTitle(SongList& list, std::string id, std::string new_title);
  */
 void updateSongDuration(SongList& list, std::string id, int new_duration);
 
-#endif  // INCLUDE_SONG_H_
+#endif  // CORE_INCLUDE_SONG_H_
