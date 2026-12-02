@@ -10,11 +10,11 @@ void initializeUserList(UserList& list) {
 void destroyUserList(UserList& list) {
   UserAddress temp;
 
-  if (!isUserListEmpty(list)) {
+  while(!isUserListEmpty(list)) {
     removeFirstUser(list, temp);
     delete temp;
   }
-
+  
   list.first = nullptr;
   list.last = nullptr;
 }
@@ -160,6 +160,8 @@ void insertUserAfter(UserList& list, UserAddress target, UserAddress new_user) {
 void removeFirstUser(UserList& list, UserAddress& out) {
   UserAddress user;
 
+  out = nullptr;
+
   if (!isUserListEmpty(list)) {
     user = list.first;
 
@@ -168,15 +170,19 @@ void removeFirstUser(UserList& list, UserAddress& out) {
       list.last = nullptr;
     } else {
       list.first = list.first->next;
+      list.first->prev = nullptr;
     }
 
     user->next = nullptr;
+    user->prev = nullptr;
     out = user;
   }
 }
 
 void removeLastUser(UserList& list, UserAddress& out) {
   UserAddress user;
+
+  out = nullptr;
 
   if (!isUserListEmpty(list)) {
     user = list.last;
@@ -197,6 +203,8 @@ void removeLastUser(UserList& list, UserAddress& out) {
 void removeAfterUser(UserList& list, UserAddress target, UserAddress& out) {
   UserAddress user;
 
+  out = nullptr;
+
   if (!isUserListEmpty(list) && target != nullptr && target->next != nullptr) {
     user = target->next;
 
@@ -205,6 +213,7 @@ void removeAfterUser(UserList& list, UserAddress target, UserAddress& out) {
       target->next = nullptr;
     } else {
       target->next = target->next->next;
+      user->next->prev = target;
     }
 
     user->next = nullptr;
