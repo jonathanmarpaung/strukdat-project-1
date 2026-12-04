@@ -4,6 +4,7 @@
 // NOTE: Implementasi song menggunakan binary tree
 // NOTE: Implementasi binary tree akan disimiliarkan dengan SLL dan DLL
 
+#include "genre.h"
 #include <string>
 
 struct SongNode;
@@ -18,6 +19,7 @@ struct SongInfoType {
 
 struct SongNode {
   SongInfoType info;
+  GenreList genres;
   SongAddress left;
   SongAddress right;
 };
@@ -153,5 +155,7 @@ void updateSongTitle(SongList& list, std::string id, std::string new_title);
  *       baru yang diberikan
  */
 void updateSongDuration(SongList& list, std::string id, int new_duration);
+
+void addGenreToSong(SongList& list, std::string id, std::string genre_name);
 
 #endif  // CORE_INCLUDE_SONG_H_

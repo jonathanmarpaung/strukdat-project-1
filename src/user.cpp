@@ -27,11 +27,17 @@ void dumpUserList(UserList list) {
     std::cout << "Username: " << current->info.username << std::endl;
     std::cout << "Name: " << current->info.name << std::endl;
     std::cout << "Account Type: " << current->info.type << std::endl;
+    std::cout << "Playlist: " << std::endl;
+
+    if (isSongListEmpty(current->playlist)) {
+      std::cout << "" << std::endl;
+    }else {
+      dumpSongList(current->playlist);
+    }
 
     if (current->next != nullptr) {
       std::cout << std::endl;
     }
-
     current = current->next;
   }
 }
@@ -61,6 +67,9 @@ UserAddress createUserElement(std::string username, std::string name,
   new_user->info.username = username;
   new_user->info.name = name;
   new_user->info.type = type;
+  new_user->next = nullptr;
+  new_user->prev = nullptr;
+  initializeSongList(new_user->playlist);
   new_user->next = nullptr;
   new_user->prev = nullptr;
   return new_user;
@@ -119,6 +128,19 @@ void deactivateUser(UserList& list, std::string username) {
     delete temp;
   } else {
     // TODO: tampilkan pesan error "username '<username>' tidak ditemukan!"
+  }
+}
+
+void addSongToUserPlaylist(UserList& list, std::string username,
+                           std::string id, std::string title,
+                           std::string artist, int duration) {
+  UserAddress user;
+
+  user = searchUser(list, username);
+  if (user != nullptr) {
+    addSong(user->playlist, id, title, artist, duration);
+  } else {
+    std::cout << "User dengan username '" << username << "' tidak ditemukan!" << std::endl;
   }
 }
 

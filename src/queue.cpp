@@ -28,6 +28,14 @@ int sizeQueue(Queue queue) {
   return counter;
 }
 
+QueueAddress createQueueElement(SongAddress song) {
+  QueueAddress new_queue = new QueueElement;
+  new_queue->info.song = song;
+  new_queue->next = nullptr;
+  new_queue->prev = nullptr;
+  return new_queue;
+}
+
 void enqueue(Queue& queue, QueueAddress new_queue) {
   new_queue->next = nullptr;
   new_queue->prev = nullptr;

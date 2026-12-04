@@ -67,6 +67,7 @@ void addGenre(GenreList& list, std::string name) {
 void removeGenre(GenreList& list, std::string name) {
   GenreAddress prev, current, temp;
 
+  temp = nullptr;
   prev = nullptr;
   current = list.first;
 
@@ -75,15 +76,16 @@ void removeGenre(GenreList& list, std::string name) {
     current = current->next;
   }
 
-  if (current == list.first) {
-    removeFirstGenre(list, temp);
-  } else if (current->next == nullptr) {
-    removeLastGenre(list, temp);
-  } else {
-    removeAfterGenre(list, prev, temp);
+  if (current != nullptr) {
+    if (crrent == list.first) {
+      removeFirstGenre(list, temp);
+    } else if (current->next == nullptr) {
+      removeLastGenre(list, temp);
+    } else {
+      removeAfterGenre(list, prev, temp);
+    }
+      delete temp;
   }
-
-  delete temp;
 }
 
 void insertGenreFirst(GenreList& list, GenreAddress new_genre) {

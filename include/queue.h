@@ -1,10 +1,14 @@
 #ifndef CORE_INCLUDE_QUEUE_H_
 #define CORE_INCLUDE_QUEUE_H_
 
+#include "song.h"
+
 struct QueueElement;
 typedef QueueElement* QueueAddress;
 
-struct QueueInfoType {};
+struct QueueInfoType {
+  SongAddress song;
+};
 
 struct QueueElement {
   QueueInfoType info;
@@ -55,5 +59,7 @@ void enqueue(Queue& queue, QueueAddress new_queue);
  * terdepan tapi tidak menghancurkannya (dealokasi).
  */
 QueueAddress dequeue(Queue& queue);
+
+QueueAddress createQueueElement(SongAddress song);
 
 #endif  // CORE_INCLUDE_QUEUE_H_

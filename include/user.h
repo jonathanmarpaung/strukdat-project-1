@@ -3,6 +3,7 @@
 
 // NOTE: Implementasi user menggunakan double linked list
 
+#include "song.h"
 #include <string>
 
 struct UserElement;
@@ -16,6 +17,7 @@ struct UserInfoType {
 
 struct UserElement {
   UserInfoType info;
+  SongList playlist;
   UserAddress next;
   UserAddress prev;
 };
@@ -148,5 +150,8 @@ void removeLastUser(UserList& list, UserAddress& out);
  * keluarkan dari list
  */
 void removeAfterUser(UserList& list, UserAddress target, UserAddress& out);
+
+void addSongToUserPlaylist(UserList& list, std::string username, std::string id, 
+                          std::string title, std::string artist, int duration);
 
 #endif  // CORE_INCLUDE_USER_H_

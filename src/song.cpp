@@ -25,6 +25,7 @@ void destroyAllSongNode(SongAddress& node) {
     }
 
     temp = node;
+    destroyGenreList(temp->genres);
     delete temp;
     node = nullptr;
   }
@@ -36,6 +37,8 @@ void dumpSongNode(SongAddress node) {
     std::cout << "Title: " << node->info.title << std::endl;
     std::cout << "Artist: " << node->info.artist << std::endl;
     std::cout << "Duration: " << node->info.duration << " minutes" << std::endl;
+    std::cout << "Genres: ";
+    dumpGenreList(node->genres);
     std::cout << std::endl;
 
     if(node->left != nullptr) {
@@ -88,6 +91,7 @@ SongAddress createSongNode(std::string id, std::string title, std::string artist
   new_node->info.title = title;
   new_node->info.artist = artist;
   new_node->info.duration = duration;
+  initializeGenreList(new_node->genres);
   new_node->left = nullptr;
   new_node->right = nullptr;
   return new_node;
@@ -112,7 +116,7 @@ void addSong(SongList& list, std::string id, std::string title, std::string arti
     new_song = createSongNode(id, title, artist, duration);
     insertSongNode(list.node, new_song);
   } else {
-    // NOTE: tampilkan pesan error bahwa 'id' sudah digunakan!
+    std::cout << "Song dengan ID '" << id << "' sudah ada di list!" << std::endl;
   }
 }
 
@@ -148,15 +152,22 @@ SongAddress deleteSongNode(SongAddress& node, std::string id) {
       } else if(node->right == nullptr) {
         temp = node;
         node = node->left;
+        destroyGenreList(temp->genres);
         delete temp;
       } else if(node->left == nullptr) {
         temp = node;
         node = node->right;
+        destroyGenreList(temp->genres);
         delete temp;
       } else {
-        temp = findMinSongNode(node->left);
+        temp = findMinSongNode(node->right);
         node->info = temp->info;
-        node->left = deleteSongNode(node->left, node->info.id);
+
+        destroyGenreList(node->genres);
+        node->genres = temp->genres;
+
+        initializeGenreList(temp->genres);
+        node->right = deleteSongNode(node->right, node->info.id);
       }
     }
   }
@@ -192,5 +203,13 @@ void updateSongDuration(SongList& list, std::string id, int new_duration) {
   if(doesSongExist(list, id)) {
     song = searchSong(list, id);
     song->info.duration = new_duration;
+  }
+}
+void addGenreToSong(SongList& list, std::string id, std::string genre_name) {
+  SongAddress song;
+
+  song = searchSong(list, id);
+  if(song != nullptr) {
+    addGenre(song->genres, genre_name);
   }
 }
