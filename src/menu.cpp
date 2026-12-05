@@ -44,7 +44,7 @@ void addSongMenu(UserList& Users){
   std::cin >> Artist;
   std::cout << "\n";
 
-  std::cout << "Time";
+  std::cout << "Time : ";
   std::cin >> Duration;
   std::cout << "\n";
 

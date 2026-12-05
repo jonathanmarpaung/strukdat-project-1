@@ -25,11 +25,13 @@ int main() {
     std::cout << " [ 3 ] Add Genre\n";
     std::cout << " [ 4 ] Add Music\n";
     std::cout << " [ 5 ] Exit\n";
-    std::cout << "Choose Ambove\n";
+    std::cout << "Choose Above\n";
     std::cout << "Enter: ";
     std::cin >> i;
 
-    if (i == 1) {
+    if (i < 1 || i > 5) {
+      std::cout << "INVALID!\n";
+    }else if (i == 1) {
       addUserMenu(users);
     }else if(i == 2) {
       addSongMenu(users);
@@ -39,8 +41,6 @@ int main() {
       addQueueMenu(users, musicQueue);
     }else if(i == 5) {
       i = 0;
-    }else {
-      std::cout << "INVALID!\n";
     }
 
   }
