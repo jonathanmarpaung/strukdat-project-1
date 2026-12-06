@@ -60,6 +60,11 @@ void enqueue(Queue& queue, QueueAddress new_queue);
  */
 QueueAddress dequeue(Queue& queue);
 
+/**
+ * Membuat element baru untuk queue dengan mengalokasikan memori
+ * I.S : sebuah song
+ * F.S : sebuah element baru untuk queue dengan song yang diberikan.
+ */
 QueueAddress createQueueElement(SongAddress song);
 
 #endif  // CORE_INCLUDE_QUEUE_H_

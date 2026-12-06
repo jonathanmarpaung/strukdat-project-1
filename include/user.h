@@ -151,6 +151,11 @@ void removeLastUser(UserList& list, UserAddress& out);
  */
 void removeAfterUser(UserList& list, UserAddress target, UserAddress& out);
 
+/**
+ * Menambahkan song baru ke playlist user
+ * I.S : user list, username, id, judul, artist, dan durasi
+ * F.S : song baru telah ditambahkan ke playlist user yang ditargetkan
+ */
 void addSongToUserPlaylist(UserList& list, std::string username, std::string id, 
                           std::string title, std::string artist, int duration);
 

@@ -156,6 +156,11 @@ void updateSongTitle(SongList& list, std::string id, std::string new_title);
  */
 void updateSongDuration(SongList& list, std::string id, int new_duration);
 
+/**
+ * Menambahkan genre pada sebuah song
+ * I.S : sebuah song list, id song, dan nama genre
+ * F.S : genre baru akan ditambahkan pada song yang ditargetkan
+ */
 void addGenreToSong(SongList& list, std::string id, std::string genre_name);
 
 #endif  // CORE_INCLUDE_SONG_H_
