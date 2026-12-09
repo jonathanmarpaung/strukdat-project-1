@@ -31,6 +31,7 @@ int main() {
 
     if (i < 1 || i > 5) {
       std::cout << "INVALID!\n";
+      i = 1;
     }else if (i == 1) {
       addUserMenu(users);
     }else if(i == 2) {
