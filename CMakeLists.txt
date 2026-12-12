@@ -13,6 +13,7 @@ add_executable(tubes
   src/song.cpp
   src/main.cpp
   src/user.cpp
+  src/menu.cpp
 )
 
 target_include_directories(tubes PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/include)
