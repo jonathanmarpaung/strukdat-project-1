@@ -77,7 +77,7 @@ void removeGenre(GenreList& list, std::string name) {
   }
 
   if (current != nullptr) {
-    if (crrent == list.first) {
+    if (current == list.first) {
       removeFirstGenre(list, temp);
     } else if (current->next == nullptr) {
       removeLastGenre(list, temp);
