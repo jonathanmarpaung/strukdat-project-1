@@ -1,24 +1,17 @@
+
 #include <iostream>
 
-#include "core.h"
-
-void addUserMenu(UserList& users);
-
-void addSongMenu(UserList& users);
-
-void addGenreMenu(UserList& users);
-
-void addQueueMenu(UserList& users, Queue& musicQueue);
+#include "menu.h"
 
 int main() {
-  int i = 1; 
+  int choice = 1;
   UserList users;
-  Queue musicQueue;
+  Queue music_queue;
 
   initializeUserList(users);
-  initializeQueue(musicQueue);
+  initializeQueue(music_queue);
 
-  while (i != 0) {
+  while (choice != 0) {
     std::cout << "\n----------============ Main Menu ============----------\n";
     std::cout << " [ 1 ] Add User\n";
     std::cout << " [ 2 ] Add Song\n";
@@ -27,23 +20,24 @@ int main() {
     std::cout << " [ 5 ] Exit\n";
     std::cout << "Choose Above\n";
     std::cout << "Enter: ";
-    std::cin >> i;
 
-    if (i < 1 || i > 5) {
+    std::cin >> choice;
+
+    if (choice < 1 || choice > 5) {
       std::cout << "INVALID!\n";
-      i = 1;
-    }else if (i == 1) {
+      choice = 1;
+    } else if (choice == 1) {
       addUserMenu(users);
-    }else if(i == 2) {
+    } else if (choice == 2) {
       addSongMenu(users);
-    }else if(i == 3) {
+    } else if (choice == 3) {
       addGenreMenu(users);
-    }else if(i == 4) {
-      addQueueMenu(users, musicQueue);
-    }else if(i == 5) {
-      i = 0;
+    } else if (choice == 4) {
+      addQueueMenu(users, music_queue);
+    } else if (choice == 5) {
+      choice = 0;
     }
-
   }
 
+  return 0;
 }
