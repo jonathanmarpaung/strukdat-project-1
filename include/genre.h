@@ -4,7 +4,7 @@
 #include <string>
 
 struct GenreElement;
-typedef GenreElement* GenreAddress;
+typedef GenreElement *GenreAddress;
 
 struct GenreInfoType {
   std::string name;
@@ -24,14 +24,14 @@ struct GenreList {
  * I.S : sebuah genre list
  * F.S : element first menjadi nullptr
  */
-void initializeGenreList(GenreList& list);
+void initializeGenreList(GenreList &list);
 
 /**
  * Menghancurkan genre list
  * I.S : sebuah genre list
  * F.S : semua genre pada list akan dilepaskan dan dihancurkan
  */
-void destroyGenreList(GenreList& list);
+void destroyGenreList(GenreList &list);
 
 /**
  * Menampilkan semua genre pada list
@@ -71,35 +71,35 @@ GenreAddress createGenreElement(std::string name);
  * F.S : genre baru akan masuk ke list dan jika nama genre sudah
  *       digunakan maka proses akan dibatalkan
  */
-void addGenre(GenreList& list, std::string name);
+void addGenre(GenreList &list, std::string name);
 
 /**
  * Menghapus genre pada list
  * I.S : genre list dan nama genre
  * F.S : genre yang ditargetkan akan dihapus dari list dan dihancurkan
  */
-void removeGenre(GenreList& list, std::string name);
+void removeGenre(GenreList &list, std::string name);
 
 /**
  * Menambahkan genre element baru ke posisi terdepan list
  * I.S : genre list dan genre element baru
  * F.S : genre element ditambahkan ke posisi yang paling di depan
  */
-void insertGenreFirst(GenreList& list, GenreAddress new_genre);
+void insertGenreFirst(GenreList &list, GenreAddress new_genre);
 
 /**
  * Menambahkan genre element baru ke posisi belakang list
  * I.S : genre list dan genre element baru
  * F.S : genre element ditambahkan ke posisi yang paling belakang
  */
-void insertGenreLast(GenreList& list, GenreAddress new_genre);
+void insertGenreLast(GenreList &list, GenreAddress new_genre);
 
 /**
  * Menambahkan genre element baru setelah genre yang ditargetkan
  * I.S : genre list dan genre element baru
  * F.S : genre element ditambahkan setelah genre yang ditargetkan
  */
-void insertGenreAfter(GenreList& list, GenreAddress target,
+void insertGenreAfter(GenreList &list, GenreAddress target,
                       GenreAddress new_genre);
 
 /**
@@ -108,7 +108,7 @@ void insertGenreAfter(GenreList& list, GenreAddress target,
  * F.S : genre di posisi pertama sudah dikeluarkan dan diberikan
  *       melalui "refrenrensi" genre
  */
-void removeFirstGenre(GenreList& list, GenreAddress& out);
+void removeFirstGenre(GenreList &list, GenreAddress &out);
 
 /**
  * Mengeluarkan genre di posisi paling belakang list
@@ -116,7 +116,7 @@ void removeFirstGenre(GenreList& list, GenreAddress& out);
  * F.S : genre di posisi paling belakang sudah dikeluarkan dan diberikan
  *       melalui "refrenrensi" genre
  */
-void removeLastGenre(GenreList& list, GenreAddress& out);
+void removeLastGenre(GenreList &list, GenreAddress &out);
 
 /**
  * Mengeluarkan genre dari list dimana posisinya terletak setelah genre
@@ -125,6 +125,6 @@ void removeLastGenre(GenreList& list, GenreAddress& out);
  * F.S : genre dengan posisi setelah dari genre yang ditargetkan sudah di
  * keluarkan dari list
  */
-void removeAfterGenre(GenreList& list, GenreAddress target, GenreAddress& out);
+void removeAfterGenre(GenreList &list, GenreAddress target, GenreAddress &out);
 
-#endif  // CORE_INCLUDE_GENRE_H_
+#endif // CORE_INCLUDE_GENRE_H_

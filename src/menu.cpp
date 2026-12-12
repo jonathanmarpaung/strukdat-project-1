@@ -3,7 +3,7 @@
 #include <iostream>
 #include <string>
 
-void addUserMenu(UserList& users) {
+void addUserMenu(UserList &users) {
   std::string user_name, name;
 
   std::cout << "Please Add Username\n";
@@ -19,7 +19,7 @@ void addUserMenu(UserList& users) {
   registerUser(users, user_name, name);
 }
 
-void addSongMenu(UserList& users) {
+void addSongMenu(UserList &users) {
   std::string id, title, artist, user_name;
   int duration;
 
@@ -52,7 +52,7 @@ void addSongMenu(UserList& users) {
   addSongToUserPlaylist(users, user_name, id, title, artist, duration);
 }
 
-void addGenreMenu(UserList& users) {
+void addGenreMenu(UserList &users) {
   std::string user_name, id, genre;
 
   std::cout << "Add your Favorite Genre!\n";
@@ -81,7 +81,7 @@ void addGenreMenu(UserList& users) {
   addGenreToSong(user->playlist, id, genre);
 }
 
-void addQueueMenu(UserList& users, Queue& music_queue) {
+void addQueueMenu(UserList &users, Queue &music_queue) {
   std::string user_name, id;
 
   std::cout << "Add your Song to queue\n";

@@ -1,6 +1,6 @@
 #include "queue.h"
 
-void initializeQueue(Queue& queue) {
+void initializeQueue(Queue &queue) {
   queue.head = nullptr;
   queue.tail = nullptr;
 }
@@ -9,9 +9,7 @@ bool isQueueEmpty(Queue queue) {
   return queue.head == nullptr && queue.tail == nullptr;
 }
 
-QueueAddress frontQueue(Queue queue) { 
-  return queue.head; 
-}
+QueueAddress frontQueue(Queue queue) { return queue.head; }
 
 int sizeQueue(Queue queue) {
   QueueAddress current;
@@ -36,7 +34,7 @@ QueueAddress createQueueElement(SongAddress song) {
   return new_queue;
 }
 
-void enqueue(Queue& queue, QueueAddress new_queue) {
+void enqueue(Queue &queue, QueueAddress new_queue) {
   new_queue->next = nullptr;
   new_queue->prev = nullptr;
 
@@ -50,7 +48,7 @@ void enqueue(Queue& queue, QueueAddress new_queue) {
   }
 }
 
-QueueAddress dequeue(Queue& queue) {
+QueueAddress dequeue(Queue &queue) {
   QueueAddress front;
 
   front = frontQueue(queue);

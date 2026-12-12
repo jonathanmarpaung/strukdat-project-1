@@ -2,19 +2,19 @@
 
 #include <iostream>
 
-void initializeUserList(UserList& list) {
+void initializeUserList(UserList &list) {
   list.first = nullptr;
   list.last = nullptr;
 }
 
-void destroyUserList(UserList& list) {
+void destroyUserList(UserList &list) {
   UserAddress temp;
 
-  while(!isUserListEmpty(list)) {
+  while (!isUserListEmpty(list)) {
     removeFirstUser(list, temp);
     delete temp;
   }
-  
+
   list.first = nullptr;
   list.last = nullptr;
 }
@@ -31,7 +31,7 @@ void dumpUserList(UserList list) {
 
     if (isSongListEmpty(current->playlist)) {
       std::cout << "" << std::endl;
-    }else {
+    } else {
       dumpSongList(current->playlist);
     }
 
@@ -75,7 +75,7 @@ UserAddress createUserElement(std::string username, std::string name,
   return new_user;
 }
 
-void setUserType(UserList& list, std::string username, std::string new_type) {
+void setUserType(UserList &list, std::string username, std::string new_type) {
   UserAddress user;
 
   if (doesUserExist(list, username)) {
@@ -90,7 +90,7 @@ void setUserType(UserList& list, std::string username, std::string new_type) {
   }
 }
 
-void setUserName(UserList& list, std::string username, std::string new_name) {
+void setUserName(UserList &list, std::string username, std::string new_name) {
   UserAddress user;
 
   if (doesUserExist(list, username)) {
@@ -101,7 +101,7 @@ void setUserName(UserList& list, std::string username, std::string new_name) {
   }
 }
 
-void registerUser(UserList& list, std::string username, std::string name) {
+void registerUser(UserList &list, std::string username, std::string name) {
   UserAddress new_user;
 
   if (!doesUserExist(list, username)) {
@@ -112,7 +112,7 @@ void registerUser(UserList& list, std::string username, std::string name) {
   }
 }
 
-void deactivateUser(UserList& list, std::string username) {
+void deactivateUser(UserList &list, std::string username) {
   UserAddress user, temp;
 
   if (doesUserExist(list, username)) {
@@ -131,20 +131,21 @@ void deactivateUser(UserList& list, std::string username) {
   }
 }
 
-void addSongToUserPlaylist(UserList& list, std::string username,
-                           std::string id, std::string title,
-                           std::string artist, int duration) {
+void addSongToUserPlaylist(UserList &list, std::string username, std::string id,
+                           std::string title, std::string artist,
+                           int duration) {
   UserAddress user;
 
   user = searchUser(list, username);
   if (user != nullptr) {
     addSong(user->playlist, id, title, artist, duration);
   } else {
-    std::cout << "User dengan username '" << username << "' tidak ditemukan!" << std::endl;
+    std::cout << "User dengan username '" << username << "' tidak ditemukan!"
+              << std::endl;
   }
 }
 
-void insertUserFirst(UserList& list, UserAddress new_user) {
+void insertUserFirst(UserList &list, UserAddress new_user) {
   if (isUserListEmpty(list)) {
     list.first = new_user;
     list.last = new_user;
@@ -155,7 +156,7 @@ void insertUserFirst(UserList& list, UserAddress new_user) {
   }
 }
 
-void insertUserLast(UserList& list, UserAddress new_user) {
+void insertUserLast(UserList &list, UserAddress new_user) {
   if (isUserListEmpty(list)) {
     list.first = new_user;
     list.last = new_user;
@@ -166,7 +167,7 @@ void insertUserLast(UserList& list, UserAddress new_user) {
   }
 }
 
-void insertUserAfter(UserList& list, UserAddress target, UserAddress new_user) {
+void insertUserAfter(UserList &list, UserAddress target, UserAddress new_user) {
   if (target != nullptr) {
     if (target == list.last) {
       insertUserLast(list, new_user);
@@ -179,7 +180,7 @@ void insertUserAfter(UserList& list, UserAddress target, UserAddress new_user) {
   }
 }
 
-void removeFirstUser(UserList& list, UserAddress& out) {
+void removeFirstUser(UserList &list, UserAddress &out) {
   UserAddress user;
 
   out = nullptr;
@@ -201,7 +202,7 @@ void removeFirstUser(UserList& list, UserAddress& out) {
   }
 }
 
-void removeLastUser(UserList& list, UserAddress& out) {
+void removeLastUser(UserList &list, UserAddress &out) {
   UserAddress user;
 
   out = nullptr;
@@ -222,7 +223,7 @@ void removeLastUser(UserList& list, UserAddress& out) {
   }
 }
 
-void removeAfterUser(UserList& list, UserAddress target, UserAddress& out) {
+void removeAfterUser(UserList &list, UserAddress target, UserAddress &out) {
   UserAddress user;
 
   out = nullptr;

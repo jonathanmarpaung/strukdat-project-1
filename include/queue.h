@@ -4,7 +4,7 @@
 #include "song.h"
 
 struct QueueElement;
-typedef QueueElement* QueueAddress;
+typedef QueueElement *QueueAddress;
 
 struct QueueInfoType {
   SongAddress song;
@@ -26,7 +26,7 @@ struct Queue {
  * I.S : sebuah quueue
  * F.S : element head dan tail pada queue akan menjadi "nullptr"
  */
-void initializeQueue(Queue& queue);
+void initializeQueue(Queue &queue);
 
 /**
  * Mengecek apakah queue kosong, memberikan "true" jika queue
@@ -52,13 +52,13 @@ int sizeQueue(Queue queue);
  * I.S : queue dan element yang ingin ditambahkan
  * F.S : element sudah pada antrian
  */
-void enqueue(Queue& queue, QueueAddress new_queue);
+void enqueue(Queue &queue, QueueAddress new_queue);
 
 /**
  * Memberikan antrian terdepan dan mengurangi antrian
  * terdepan tapi tidak menghancurkannya (dealokasi).
  */
-QueueAddress dequeue(Queue& queue);
+QueueAddress dequeue(Queue &queue);
 
 /**
  * Membuat element baru untuk queue dengan mengalokasikan memori
@@ -67,4 +67,4 @@ QueueAddress dequeue(Queue& queue);
  */
 QueueAddress createQueueElement(SongAddress song);
 
-#endif  // CORE_INCLUDE_QUEUE_H_
+#endif // CORE_INCLUDE_QUEUE_H_

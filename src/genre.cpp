@@ -2,11 +2,9 @@
 
 #include <iostream>
 
-void initializeGenreList(GenreList& list) { 
-  list.first = nullptr; 
-}
+void initializeGenreList(GenreList &list) { list.first = nullptr; }
 
-void destroyGenreList(GenreList& list) {
+void destroyGenreList(GenreList &list) {
   GenreAddress temp;
 
   while (!isGenreListEmpty(list)) {
@@ -55,7 +53,7 @@ GenreAddress createGenreElement(std::string name) {
   return new_genre;
 }
 
-void addGenre(GenreList& list, std::string name) {
+void addGenre(GenreList &list, std::string name) {
   GenreAddress new_genre;
 
   if (!doesGenreExist(list, name)) {
@@ -64,7 +62,7 @@ void addGenre(GenreList& list, std::string name) {
   }
 }
 
-void removeGenre(GenreList& list, std::string name) {
+void removeGenre(GenreList &list, std::string name) {
   GenreAddress prev, current, temp;
 
   temp = nullptr;
@@ -84,11 +82,11 @@ void removeGenre(GenreList& list, std::string name) {
     } else {
       removeAfterGenre(list, prev, temp);
     }
-      delete temp;
+    delete temp;
   }
 }
 
-void insertGenreFirst(GenreList& list, GenreAddress new_genre) {
+void insertGenreFirst(GenreList &list, GenreAddress new_genre) {
   GenreAddress current;
 
   if (isGenreListEmpty(list)) {
@@ -99,7 +97,7 @@ void insertGenreFirst(GenreList& list, GenreAddress new_genre) {
   }
 }
 
-void insertGenreLast(GenreList& list, GenreAddress new_genre) {
+void insertGenreLast(GenreList &list, GenreAddress new_genre) {
   GenreAddress current;
 
   if (isGenreListEmpty(list)) {
@@ -113,7 +111,7 @@ void insertGenreLast(GenreList& list, GenreAddress new_genre) {
   }
 }
 
-void insertGenreAfter(GenreList& list, GenreAddress target,
+void insertGenreAfter(GenreList &list, GenreAddress target,
                       GenreAddress new_genre) {
   GenreAddress current;
 
@@ -132,7 +130,7 @@ void insertGenreAfter(GenreList& list, GenreAddress target,
   }
 }
 
-void removeFirstGenre(GenreList& list, GenreAddress& out) {
+void removeFirstGenre(GenreList &list, GenreAddress &out) {
   out = nullptr;
 
   if (!isGenreListEmpty(list)) {
@@ -143,7 +141,7 @@ void removeFirstGenre(GenreList& list, GenreAddress& out) {
   }
 }
 
-void removeLastGenre(GenreList& list, GenreAddress& out) {
+void removeLastGenre(GenreList &list, GenreAddress &out) {
   out = nullptr;
 
   if (!isGenreListEmpty(list)) {
@@ -166,7 +164,7 @@ void removeLastGenre(GenreList& list, GenreAddress& out) {
   }
 }
 
-void removeAfterGenre(GenreList& list, GenreAddress target, GenreAddress& out) {
+void removeAfterGenre(GenreList &list, GenreAddress target, GenreAddress &out) {
   out = nullptr;
 
   if (!isGenreListEmpty(list) && target != nullptr) {

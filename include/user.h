@@ -7,7 +7,7 @@
 #include <string>
 
 struct UserElement;
-typedef UserElement* UserAddress;
+typedef UserElement *UserAddress;
 
 struct UserInfoType {
   std::string username;
@@ -32,14 +32,14 @@ struct UserList {
  * I.S : sebuah user list
  * F.S : element first dan last menjadi nullptr
  */
-void initializeUserList(UserList& list);
+void initializeUserList(UserList &list);
 
 /**
  * Menghancurkan user list
  * I.S : sebuah user list
  * F.S : semua user pada list akan dilepaskan dan dihancurkan
  */
-void destroyUserList(UserList& list);
+void destroyUserList(UserList &list);
 
 /**
  * Menampilkan semua user pada list
@@ -80,7 +80,7 @@ UserAddress createUserElement(std::string username, std::string name,
  * F.S : tipe akun user dengan username yang ditargetkan akan berubah sesuai
  *       dengan tipe yang diberikan
  */
-void setUserType(UserList& list, std::string username, std::string new_type);
+void setUserType(UserList &list, std::string username, std::string new_type);
 
 /**
  * Mengubah nama pada sebuah user
@@ -88,7 +88,7 @@ void setUserType(UserList& list, std::string username, std::string new_type);
  * F.S : nama pada sebuah user yang ditargetkan akan berubah sesuai dengan
  *       nama yang diberikan
  */
-void setUserName(UserList& list, std::string username, std::string new_name);
+void setUserName(UserList &list, std::string username, std::string new_name);
 
 /**
  * Menambahkan user baru pada list
@@ -96,35 +96,35 @@ void setUserName(UserList& list, std::string username, std::string new_name);
  * F.S : user baru akan masuk ke list dengan tipe akun default "free" dan
  *       jika username sudah digunakan maka proses akan dibatalkan
  */
-void registerUser(UserList& list, std::string username, std::string name);
+void registerUser(UserList &list, std::string username, std::string name);
 
 /**
  * Menghapus user pada list
  * I.S : user list dan username
  * F.S : user yang ditargetkan akan dihapus dari list dan dihancurkan
  */
-void deactivateUser(UserList& list, std::string username);
+void deactivateUser(UserList &list, std::string username);
 
 /**
  * Menambahkan user element baru ke posisi terdepan list
  * I.S : user list dan user element baru
  * F.S : user element ditambahkan ke posisi yang paling di depan
  */
-void insertUserFirst(UserList& list, UserAddress new_user);
+void insertUserFirst(UserList &list, UserAddress new_user);
 
 /**
  * Menambahkan user element baru ke posisi belakang list
  * I.S : user list dan user element baru
  * F.S : user element ditambahkan ke posisi yang paling belakang
  */
-void insertUserLast(UserList& list, UserAddress new_user);
+void insertUserLast(UserList &list, UserAddress new_user);
 
 /**
  * Menambahkan user element baru setelah user yang ditargetkan
  * I.S : user list dan user element baru
  * F.S : user element ditambahkan setelah user yang ditargetkan
  */
-void insertUserAfter(UserList& list, UserAddress target, UserAddress new_user);
+void insertUserAfter(UserList &list, UserAddress target, UserAddress new_user);
 
 /**
  * Mengeluarkan user di posisi pertama dari list
@@ -132,7 +132,7 @@ void insertUserAfter(UserList& list, UserAddress target, UserAddress new_user);
  * F.S : user di posisi pertama sudah dikeluarkan dan diberikan
  *       melalui "refrenrensi" user
  */
-void removeFirstUser(UserList& list, UserAddress& out);
+void removeFirstUser(UserList &list, UserAddress &out);
 
 /**
  * Mengeluarkan user di posisi paling belakang list
@@ -140,7 +140,7 @@ void removeFirstUser(UserList& list, UserAddress& out);
  * F.S : user di posisi paling belakang sudah dikeluarkan dan diberikan
  *       melalui "refrenrensi" user
  */
-void removeLastUser(UserList& list, UserAddress& out);
+void removeLastUser(UserList &list, UserAddress &out);
 
 /**
  * Mengeluarkan user dari list dimana posisinya terletak setelah user
@@ -149,14 +149,14 @@ void removeLastUser(UserList& list, UserAddress& out);
  * F.S : user dengan posisi setelah dari user yang ditargetkan sudah di
  * keluarkan dari list
  */
-void removeAfterUser(UserList& list, UserAddress target, UserAddress& out);
+void removeAfterUser(UserList &list, UserAddress target, UserAddress &out);
 
 /**
  * Menambahkan song baru ke playlist user
  * I.S : user list, username, id, judul, artist, dan durasi
  * F.S : song baru telah ditambahkan ke playlist user yang ditargetkan
  */
-void addSongToUserPlaylist(UserList& list, std::string username, std::string id, 
-                          std::string title, std::string artist, int duration);
+void addSongToUserPlaylist(UserList &list, std::string username, std::string id,
+                           std::string title, std::string artist, int duration);
 
-#endif  // CORE_INCLUDE_USER_H_
+#endif // CORE_INCLUDE_USER_H_

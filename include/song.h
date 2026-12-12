@@ -8,7 +8,7 @@
 #include <string>
 
 struct SongNode;
-typedef SongNode* SongAddress;
+typedef SongNode *SongAddress;
 
 struct SongInfoType {
   std::string id;
@@ -33,21 +33,21 @@ struct SongList {
  * I.S : sebuah song list
  * F.S : element node pada song list menjadi "nullptr"
  */
-void initializeSongList(SongList& list);
+void initializeSongList(SongList &list);
 
 /**
  * Menghancurkan semua song di song list
  * I.S : sebuah song list
  * F.S : semua song pada list akan dilepaskan dan dihancurkan
  */
-void destroySongList(SongList& list);
+void destroySongList(SongList &list);
 
 /**
  * Menghancurkan semua song node yang ada
  * I.S : sebuah tree node
  * F.S : semua song pada tree akan dihancurkan
  */
-void destroyAllSongNode(SongAddress& node);
+void destroyAllSongNode(SongAddress &node);
 
 /**
  * Menampilkan informasi song di node dan berlanjut hingga childern yang
@@ -62,7 +62,7 @@ void dumpSongNode(SongAddress node);
  * I.S : sebuah song list
  * F.S : menampilkan semua informasi song di song list
  */
-void dumpSongList(SongList& list);
+void dumpSongList(SongList &list);
 
 /**
  * Mengecek apakah song list kosong atau tidak dan akan mengembalikan
@@ -103,14 +103,14 @@ SongAddress createSongNode(std::string id, std::string title,
  *       dengan aturan kiri untuk id song baru lebih kecil
  *       dibandingkan id parent, dan kanan jika lebih besar.
  */
-void insertSongNode(SongAddress& node, SongAddress new_song);
+void insertSongNode(SongAddress &node, SongAddress new_song);
 
 /**
  * Menambahkan song baru ke list
  * I.S : song list, id, judul, artist, dan durasi
  * F.S : song baru telah ditambahkan ke list
  */
-void addSong(SongList& list, std::string id, std::string title,
+void addSong(SongList &list, std::string id, std::string title,
              std::string artist, int duration);
 
 /**
@@ -122,7 +122,7 @@ SongAddress findMinSongNode(SongAddress node);
  * Mengeluarkan song dengan id yang ditargetkan dari tree node
  * dan menghancurkannya
  */
-SongAddress deleteSongNode(SongAddress& node, std::string id);
+SongAddress deleteSongNode(SongAddress &node, std::string id);
 
 /**
  * Mengeluarkan song dari list dan menghancurkannya
@@ -130,7 +130,7 @@ SongAddress deleteSongNode(SongAddress& node, std::string id);
  * F.S : mengeluarkan song dengan id yang ditargetkan dari list dan
  *       menghancurkannya
  */
-void deleteSong(SongList& list, std::string id);
+void deleteSong(SongList &list, std::string id);
 
 /**
  * Memperbarui nama artist dari sebuah song
@@ -138,7 +138,7 @@ void deleteSong(SongList& list, std::string id);
  * F.S : nama artis pada song yang ditargetkan akan berubah sesuai
  *       dengan nama artis baru yang diberikan
  */
-void updateSongArtist(SongList& list, std::string id, std::string new_artist);
+void updateSongArtist(SongList &list, std::string id, std::string new_artist);
 
 /**
  * Memperbarui judul dari sebuah song
@@ -146,7 +146,7 @@ void updateSongArtist(SongList& list, std::string id, std::string new_artist);
  * F.S : judul pada sebuah song yang ditargetkan akan berubah sesuai dengan
  *       jdul baru yang diberikan
  */
-void updateSongTitle(SongList& list, std::string id, std::string new_title);
+void updateSongTitle(SongList &list, std::string id, std::string new_title);
 
 /**
  * Memperbarui durasi pada sebuah song
@@ -154,13 +154,13 @@ void updateSongTitle(SongList& list, std::string id, std::string new_title);
  * F.S : durasi padaa song yang ditargetkan akan berubah sesuai dengan durasi
  *       baru yang diberikan
  */
-void updateSongDuration(SongList& list, std::string id, int new_duration);
+void updateSongDuration(SongList &list, std::string id, int new_duration);
 
 /**
  * Menambahkan genre pada sebuah song
  * I.S : sebuah song list, id song, dan nama genre
  * F.S : genre baru akan ditambahkan pada song yang ditargetkan
  */
-void addGenreToSong(SongList& list, std::string id, std::string genre_name);
+void addGenreToSong(SongList &list, std::string id, std::string genre_name);
 
-#endif  // CORE_INCLUDE_SONG_H_
+#endif // CORE_INCLUDE_SONG_H_
