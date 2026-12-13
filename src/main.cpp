@@ -16,7 +16,9 @@ int main() {
     std::cout << " [ 1 ] Add User\n";
     std::cout << " [ 2 ] Add Song\n";
     std::cout << " [ 3 ] Add Genre\n";
-    std::cout << " [ 4 ] Add Music\n";
+    std::cout << " [ 4 ] Add Song to Queue\n";
+    std::cout << " [ 5 ] Show Queue\n";
+    std::cout << " [ 6 ] Play Next\n";
     std::cout << " [ 5 ] Exit\n";
     std::cout << "Choose Above\n";
     std::cout << "Enter: ";
@@ -32,12 +34,20 @@ int main() {
       addSongMenu(users);
     } else if (choice == 3) {
       addGenreMenu(users);
-    } else if (choice == 4) {
-      addQueueMenu(users, music_queue);
+     addQueueMenu(users, music_queue);
     } else if (choice == 5) {
+      showQueueMenu(music_queue);
+    } else if (choice == 6) {
+      playNextMenu(music_queue);
+    } else if (choice == 7) {
       choice = 0;
     }
   }
-
+   while (!isQueueEmpty(music_queue)) {
+    item = dequeue(music_queue);
+    delete item;
+  }
+  destroyUserList(users);
+  
   return 0;
 }

@@ -33,4 +33,18 @@ void addGenreMenu(UserList &users);
  */
 void addQueueMenu(UserList &users, Queue &music_queue);
 
+/**
+ * Menampilkan semua lagu yang ada di dalam queue
+ * I.S : Queue tersedia
+ * F.S : Daftar lagu pada queue ditampilkan sesuai urutan antrian
+ */
+void showQueueMenu(Queue &music_queue);
+
+/**
+ * Memutar lagu terdepan pada queue
+ * I.S : Queue tersedia
+ * F.S : Lagu terdepan ditampilkan dan dikeluarkan dari queue
+ */
+void playNextMenu(Queue &music_queue);
+
 #endif // CORE_INCLUDE_MENU_H_
