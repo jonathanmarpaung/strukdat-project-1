@@ -35,7 +35,7 @@ int main() {
       addSongMenu(users);
     } else if (choice == 3) {
       addGenreMenu(users);
-     addQueueMenu(users, music_queue);
+      addQueueMenu(users, music_queue);
     } else if (choice == 5) {
       showQueueMenu(music_queue);
     } else if (choice == 6) {
@@ -44,11 +44,12 @@ int main() {
       choice = 0;
     }
   }
-   while (!isQueueEmpty(music_queue)) {
+
+  while (!isQueueEmpty(music_queue)) {
     item = dequeue(music_queue);
     delete item;
   }
   destroyUserList(users);
-  
+
   return 0;
 }
