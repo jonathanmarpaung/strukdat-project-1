@@ -9,17 +9,26 @@ Menu menu;
 UserList user_list;
 SongList song_list;
 
+void addUser();
+void showUser();
+
+int main() {
+  initializeMenu(menu);
+  initializeUserList(user_list);
+  initializeSongList(song_list);
+
+  addMenuItem(menu, "Menambahkan user", addUser);
+  addMenuItem(menu, "Tampilkan users", showUser);
+  executeMenu(menu);
+
+  destroySongList(song_list);
+  destroyUserList(user_list);
+  return 0;
+}
+
 void addUser() {
   std::string name, username;
   bool result, invalid, first;
-
-  // dump user list
-  if (isUserListEmpty(user_list)) {
-    std::cout << "Belum ada user pada list" << std::endl;
-    std::cout << std::endl;
-  } else {
-    dumpUserList(user_list);
-  }
 
   // Form
   std::cout << "Form user register" << std::endl;
@@ -46,15 +55,11 @@ void addUser() {
   }
 }
 
-int main() {
-  initializeMenu(menu);
-  initializeUserList(user_list);
-  initializeSongList(song_list);
-
-  addMenuItem(menu, "Menambahkan user", addUser);
-  executeMenu(menu);
-
-  destroySongList(song_list);
-  destroyUserList(user_list);
-  return 0;
+void showUser() {
+  if (isUserListEmpty(user_list)) {
+    std::cout << "Belum ada user pada list" << std::endl;
+    std::cout << std::endl;
+  } else {
+    dumpUserList(user_list);
+  }
 }
