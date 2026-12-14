@@ -1,15 +1,49 @@
 #include "menu.h"
-#include "user.h"
 #include "song.h"
+#include "user.h"
 
 #include <iostream>
+#include <string>
 
 Menu menu;
 UserList user_list;
 SongList song_list;
 
 void addUser() {
-  std::cout << "Menambahkan user" << std::endl;
+  std::string name, username;
+  bool result, invalid, first;
+
+  // dump user list
+  if (isUserListEmpty(user_list)) {
+    std::cout << "Belum ada user pada list" << std::endl;
+    std::cout << std::endl;
+  } else {
+    dumpUserList(user_list);
+  }
+
+  // Form
+  std::cout << "Form user register" << std::endl;
+
+  invalid = true;
+  first = true;
+
+  while (invalid) {
+    // Avoid double enter
+    if(first) {
+      std::cin.get();
+      first = false;
+    }
+
+    std::cout << "Masukkan username         : ";
+    std::getline(std::cin, username);
+
+    std::cout << "Masukan nama panjang anda : ";
+    std::getline(std::cin, name);
+
+    std::cout << std::endl;
+    registerUser(user_list, result, username, name);
+    invalid = !result;
+  }
 }
 
 int main() {

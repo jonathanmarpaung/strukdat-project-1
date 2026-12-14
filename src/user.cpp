@@ -101,14 +101,28 @@ void setUserName(UserList &list, std::string username, std::string new_name) {
   }
 }
 
-void registerUser(UserList &list, std::string username, std::string name) {
+void registerUser(UserList &list, bool& result, std::string username, std::string name) {
   UserAddress new_user;
+  bool user_exist;
 
-  if (!doesUserExist(list, username)) {
+  user_exist = doesUserExist(list, username);
+
+  if (!user_exist && username != "" && name != "") {
     new_user = createUserElement(username, name, "free");
     insertUserLast(list, new_user);
+    
+    result = true;
+    std::cout << "User berhasil diregister" << std::endl; 
   } else {
-    // TODO : tampilkan pesan error "username sudah digunakan!"
+    result = false;
+    
+    if(user_exist) {
+      std::cout << "Username sudah digunakan, tolong gunakan username lain!" << std::endl;
+    } else if(username == "") {
+      std::cout << "Username tidak valid!" << std::endl;
+    } else if(name == "") {
+      std::cout << "Nama panjang tidak valid!" << std::endl;
+    }
   }
 }
 

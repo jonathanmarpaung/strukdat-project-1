@@ -92,11 +92,14 @@ void setUserName(UserList &list, std::string username, std::string new_name);
 
 /**
  * Menambahkan user baru pada list
- * I.S : user list, username (unique), dan nama
+ * I.S : user list, result, username (unique), dan nama
  * F.S : user baru akan masuk ke list dengan tipe akun default "free" dan
- *       jika username sudah digunakan maka proses akan dibatalkan
+ *       jika username sudah digunakan maka proses akan dibatalkan.
+ *       
+ *       Jika proses gagal maka result akan diset menjadi 'false' dan jika
+ *       berhasil result akan diset 'true'.
  */
-void registerUser(UserList &list, std::string username, std::string name);
+void registerUser(UserList &list, bool& result, std::string username, std::string name);
 
 /**
  * Menghapus user pada list

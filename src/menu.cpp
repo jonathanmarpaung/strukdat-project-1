@@ -33,6 +33,9 @@ void executeMenu(Menu &menu) {
 
     // execution section
     if (input_menu >= 1 && input_menu <= (menu_size + 1)) {
+      // give space to process
+      std::cout << std::endl;
+
       if (input_menu == (menu_size + 1))
         menu.running = false;
       else
