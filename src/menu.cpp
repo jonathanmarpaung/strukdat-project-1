@@ -20,13 +20,14 @@ void addUserMenu(UserList &users) {
     registerUser(users, username, name);
     std::cout << "User berhasil ditambahkan.\n";
   }
+}
 
 void addSongMenu(UserList &users) {
   std::string id, title, artist, username;
   int duration;
-  userAddress user;
+  UserAddress user;
 
-  sstd::cout << "\n--- Add Song ---\n";
+  std::cout << "\n--- Add Song ---\n";
   std::cout << "Username : ";
   std::cin >> username;
 
@@ -43,7 +44,7 @@ void addSongMenu(UserList &users) {
     std::cout << "Duration : ";
     std::cin >> duration;
 
-   if (doesSongExist(user->playlist, id)) {
+    if (doesSongExist(user->playlist, id)) {
       std::cout << "Song ID sudah digunakan!\n";
     } else {
       addSong(user->playlist, id, title, artist, duration);
@@ -53,7 +54,7 @@ void addSongMenu(UserList &users) {
 }
 
 void addGenreMenu(UserList &users) {
-  std::string username, id, genre;
+  std::string username, id, genre_name;
   UserAddress user;
   SongAddress song;
 
@@ -72,22 +73,21 @@ void addGenreMenu(UserList &users) {
 
     song = searchSong(user->playlist, id);
   }
- if (song == nullptr) {
-      std::cout << "Lagu tidak ditemukan!\n";
+  if (song == nullptr) {
+    std::cout << "Lagu tidak ditemukan!\n";
+  } else {
+    std::cout << "Genre name : ";
+    std::cin >> genre_name;
+    if (doesGenreExist(song->genres, genre_name)) {
+      std::cout << "Genre sudah ada pada lagu ini!\n";
     } else {
-      std::cout << "Genre name : ";
-      std::cin >> genre_name;
-      if (doesGenreExist(song->genres, genre_name)) {
-        std::cout << "Genre sudah ada pada lagu ini!\n";
-      } else {
-        addGenre(song->genres, genre_name);
-        std::cout << "Genre berhasil ditambahkan.\n";
-      }
+      addGenre(song->genres, genre_name);
+      std::cout << "Genre berhasil ditambahkan.\n";
     }
+  }
 }
 
 void addQueueMenu(UserList &users, Queue &music_queue) {
-  std::string username, id;
   std::string username, id;
   UserAddress user;
   SongAddress song;
@@ -102,8 +102,11 @@ void addQueueMenu(UserList &users, Queue &music_queue) {
 
   if (user == nullptr) {
     std::cout << "User not found!\n";
-  }  std::cout << "User tidak ditemukan!\n";
-  } else if (isSongListEmpty(user->playlist)) {
+  } else {
+    std::cout << "User tidak ditemukan!\n";
+  }
+
+  if (isSongListEmpty(user->playlist)) {
     std::cout << "Playlist masih kosong, tambahkan lagu dulu!\n";
   } else {
     std::cout << "\nPlaylist " << username << ":\n";

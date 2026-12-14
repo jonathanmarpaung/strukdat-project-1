@@ -7,6 +7,7 @@ int main() {
   int choice = 1;
   UserList users;
   Queue music_queue;
+  QueueAddress item;
 
   initializeUserList(users);
   initializeQueue(music_queue);
