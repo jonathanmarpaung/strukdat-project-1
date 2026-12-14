@@ -3,9 +3,7 @@
 #include <iostream>
 #include <utility>
 
-void initializeMenu(Menu &menu) { 
-  menu.running = false; 
-}
+void initializeMenu(Menu &menu) { menu.running = false; }
 
 void addMenuItem(Menu &menu, std::string label, MenuCallback callback) {
   menu.items.push_back(
@@ -14,6 +12,8 @@ void addMenuItem(Menu &menu, std::string label, MenuCallback callback) {
 
 void executeMenu(Menu &menu) {
   int input_menu, menu_size, i;
+  std::string temp_menu;
+  bool is_valid;
 
   menu.running = true;
   menu_size = static_cast<int>(menu.items.size());
@@ -29,7 +29,36 @@ void executeMenu(Menu &menu) {
 
     // input section
     std::cout << "Pilih menu: ";
-    std::cin >> input_menu;
+    std::getline(std::cin, temp_menu);
+
+    is_valid = [&]() {
+      bool result = true;
+      std::for_each(temp_menu.begin(), temp_menu.end(), [&](char &x) {
+        if (!std::isdigit(x)) {
+          if (result)
+            result = !result;
+        }
+      });
+      return result;
+    }();
+
+    if (is_valid) {
+      input_menu = [&]() {
+        bool is_negative = false;
+        int result = 0;
+        std::for_each(temp_menu.begin(), temp_menu.end(), [&](char &x) {
+          if (x == '-') {
+            is_negative = true;
+          } else {
+            result = result * 10;
+            result = result + (x - '0');
+          }
+        });
+        return (result * (is_negative ? -1 : 1));
+      }();
+    } else {
+      input_menu = 0;
+    }
 
     // execution section
     if (input_menu >= 1 && input_menu <= (menu_size + 1)) {
@@ -41,6 +70,7 @@ void executeMenu(Menu &menu) {
       else
         menu.items[input_menu - 1].callback();
     } else {
+      std::cout << std::endl;
       std::cerr << "Inputan tidak valid!" << std::endl;
     }
   }

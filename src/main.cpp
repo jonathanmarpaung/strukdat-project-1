@@ -9,50 +9,23 @@ Menu menu;
 UserList user_list;
 SongList song_list;
 
-void addUser();
 void showUser();
+void addUser();
+void removeUser();
 
 int main() {
   initializeMenu(menu);
   initializeUserList(user_list);
   initializeSongList(song_list);
 
-  addMenuItem(menu, "Menambahkan user", addUser);
   addMenuItem(menu, "Tampilkan users", showUser);
+  addMenuItem(menu, "Tambah user", addUser);
+  addMenuItem(menu, "Hapus user", removeUser);
   executeMenu(menu);
 
   destroySongList(song_list);
   destroyUserList(user_list);
   return 0;
-}
-
-void addUser() {
-  std::string name, username;
-  bool result, invalid, first;
-
-  // Form
-  std::cout << "Form user register" << std::endl;
-
-  invalid = true;
-  first = true;
-
-  while (invalid) {
-    // Avoid double enter
-    if(first) {
-      std::cin.get();
-      first = false;
-    }
-
-    std::cout << "Masukkan username         : ";
-    std::getline(std::cin, username);
-
-    std::cout << "Masukan nama panjang anda : ";
-    std::getline(std::cin, name);
-
-    std::cout << std::endl;
-    registerUser(user_list, result, username, name);
-    invalid = !result;
-  }
 }
 
 void showUser() {
@@ -62,4 +35,30 @@ void showUser() {
   } else {
     dumpUserList(user_list);
   }
+}
+
+void addUser() {
+  std::string name, username;
+
+  std::cout << "Form user register" << std::endl;
+  std::cout << "Masukkan username         : ";
+  std::getline(std::cin, username);
+
+  std::cout << "Masukan nama panjang anda : ";
+  std::getline(std::cin, name);
+
+  std::cout << std::endl;
+  registerUser(user_list, username, name);
+}
+
+void removeUser() {
+  std::string username;
+
+  std::cout << "Form deactivate user" << std::endl;
+  std::cout << "Masukkan username         : ";
+  std::getline(std::cin, username);
+
+
+  std::cout << std::endl;
+  deactivateUser(user_list, username);
 }

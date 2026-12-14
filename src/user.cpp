@@ -101,7 +101,7 @@ void setUserName(UserList &list, std::string username, std::string new_name) {
   }
 }
 
-void registerUser(UserList &list, bool& result, std::string username, std::string name) {
+void registerUser(UserList &list, std::string username, std::string name) {
   UserAddress new_user;
   bool user_exist;
 
@@ -110,17 +110,14 @@ void registerUser(UserList &list, bool& result, std::string username, std::strin
   if (!user_exist && username != "" && name != "") {
     new_user = createUserElement(username, name, "free");
     insertUserLast(list, new_user);
-    
-    result = true;
-    std::cout << "User berhasil diregister" << std::endl; 
+    std::cout << "User berhasil diregister" << std::endl;
   } else {
-    result = false;
-    
-    if(user_exist) {
-      std::cout << "Username sudah digunakan, tolong gunakan username lain!" << std::endl;
-    } else if(username == "") {
+    if (user_exist) {
+      std::cout << "Username sudah digunakan, tolong gunakan username lain!"
+                << std::endl;
+    } else if (username == "") {
       std::cout << "Username tidak valid!" << std::endl;
-    } else if(name == "") {
+    } else if (name == "") {
       std::cout << "Nama panjang tidak valid!" << std::endl;
     }
   }
@@ -140,22 +137,30 @@ void deactivateUser(UserList &list, std::string username) {
     }
 
     delete temp;
+
+    std::cout << "User berhasil dihapus" << std::endl;
   } else {
-    // TODO: tampilkan pesan error "username '<username>' tidak ditemukan!"
+    std::cout << "User tidak dapat ditemukan!" << std::endl;
   }
 }
 
-void addSongToUserPlaylist(UserList &list, std::string username, std::string id,
-                           std::string title, std::string artist,
-                           int duration) {
+void addSongToUserPlaylist(UserList &user_list, SongList song_list,
+                           std::string username, std::string song_id) {
   UserAddress user;
 
-  user = searchUser(list, username);
-  if (user != nullptr) {
-    addSong(user->playlist, id, title, artist, duration);
+  if (doesUserExist(user_list, username)) {
+    user = searchUser(user_list, username);
+
+    if(doesSongExist(song_list, song_id)) {
+      // hanya menyimpan id saja
+      addSong(user->playlist, song_id, "", "", 0);
+
+      std::cout << "Berhasil menyimpan song ke playlist" << std::endl;
+    } else {
+      std::cout << "Lagu dengan id '" << song_id << "' tidak dapat ditemukan!" << std::endl;
+    }
   } else {
-    std::cout << "User dengan username '" << username << "' tidak ditemukan!"
-              << std::endl;
+    std::cout << "Tidak dapat menemukan username '" << username << "'!" << std::endl;
   }
 }
 
