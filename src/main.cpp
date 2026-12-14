@@ -58,7 +58,6 @@ void removeUser() {
   std::cout << "Masukkan username         : ";
   std::getline(std::cin, username);
 
-
   std::cout << std::endl;
   deactivateUser(user_list, username);
 }

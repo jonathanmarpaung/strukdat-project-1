@@ -1,3 +1,5 @@
+// Jangan ngira AI mulu cuy
+
 #include "menu.h"
 
 #include <iostream>
