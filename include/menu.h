@@ -1,50 +1,41 @@
 #ifndef CORE_INCLUDE_MENU_H_
 #define CORE_INCLUDE_MENU_H_
 
-// NOTE: Implementasi Tampilan untuk User menggunkan kode yang sudah ada
+#include <string>
+#include <functional>
 
-#include "core.h"
+typedef std::function<void()> MenuCallback;
 
-/**
- * Menambahkan user melalui menu
- * I.S : Sebuah UserList tersedia
- * F.S : Data user baru ditambahkan ke dalam List
- */
-void addUserMenu(UserList &users);
+struct MenuItem {
+  std::string label;
+  MenuCallback callback;
+};
 
-/**
- * Menambahkan lagu melalui menu
- * I.S : UserList tersedia
- * F.S : Data lagu baru ditambahkan ke dalam playlist User
- */
-void addSongMenu(UserList &users);
+struct Menu {
+  bool running;
+  std::vector<MenuItem> items;
+};
 
 /**
- * Menambahkan genre melalui menu
- * I.S : UserList tersedia
- * F.S : Genre baru ditambahkan ke dalam lagu
+ * Menginisialisasi menu
+ * I.S : sebuah menu
+ * F.S : elemen running pada menu akan diset menjadi false
  */
-void addGenreMenu(UserList &users);
+void initializeMenu(Menu& menu);
 
 /**
- * Menambahkan lagu ke dalam queue
- * I.S : Queue dan UserList sudah siap
- * F.S : Lagu yang dipilih ditambahkan ke dalam queue musik
+ * Menambahkan item pada menu
+ * I.S : menu, label, dan fungsi callback
+ * F.S : items pada menu akan bertambah
  */
-void addQueueMenu(UserList &users, Queue &music_queue);
+void addMenuItem(Menu& menu, std::string label, MenuCallback callback);
 
 /**
- * Menampilkan semua lagu yang ada di dalam queue
- * I.S : Queue tersedia
- * F.S : Daftar lagu pada queue ditampilkan sesuai urutan antrian
+ * Menjalankan fungsi menu
+ * I.S : sebuah menu
+ * F.S : menampilkan menu dan memanggil fungsi callback sesuai 
+ *       dengan pilihan item
  */
-void showQueueMenu(Queue &music_queue);
-
-/**
- * Memutar lagu terdepan pada queue
- * I.S : Queue tersedia
- * F.S : Lagu terdepan ditampilkan dan dikeluarkan dari queue
- */
-void playNextMenu(Queue &music_queue);
+void executeMenu(Menu& menu);
 
 #endif // CORE_INCLUDE_MENU_H_
