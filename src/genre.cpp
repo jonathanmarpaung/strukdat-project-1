@@ -158,3 +158,15 @@ void RemoveGenreAfter(GenreList &list, GenreAddress &target_genre, GenreAddress 
     target_genre->next = removed_genre->next;
     removed_genre->next = nullptr;
 }
+
+void LoadGenreListToStack(GenreList &list, Stack &stack) {
+    GenreAddress genre_iteration = list.first;
+
+    while (genre_iteration != nullptr) {
+        PushStack(
+            stack,
+            CreateStackElement(static_cast<StackInfotype>(genre_iteration))
+        );
+        genre_iteration = genre_iteration->next;
+    }
+}

@@ -1,6 +1,9 @@
 #ifndef SONG_H
 #define SONG_H
 
+#include "genre.h"
+#include "stack.h"
+
 #include <string>
 
 typedef struct SongNode *SongAddress;
@@ -14,6 +17,7 @@ struct SongInfotype {
 
 struct SongNode {
     SongInfotype info;
+    GenreList genres;
     SongAddress left;
     SongAddress right;
 };
@@ -71,5 +75,30 @@ void InsertSong(SongAddress &root, SongAddress song);
  *       assigned to removed_song, and root remains a valid BST (or becomes nullptr if the tree becomes empty).
  */
 void RemoveSong(SongAddress &root, SongAddress &removed_song, std::string_view id);
+
+/**
+ * Searches for a song by song_id and a genre by genre_id, then inserts a copy of the genre
+ * into the song's genre list.
+ * I.S : song_root is a valid SongTree, genre_list is a valid GenreList, song with song_id exists in song_root,
+ *       genre with genre_id exists in genre_list, and the genre is not already assigned to the song.
+ * F.S : A new GenreElement containing the matching genre's info is inserted into song->genres.
+ */
+void AddSongGenre(SongAddress song_root, const GenreList &genre_list, std::string_view song_id, std::string_view genre_id);
+/**
+ * Searches for a song by song_id, removes the genre matching genre_id from the song's genre list,
+ * and deallocates the removed genre element.
+ * I.S : song_root is a valid SongTree, song with song_id exists in song_root,
+ *       and a genre with genre_id exists in song->genres.
+ * F.S : The matching genre element is removed from song->genres and deallocated.
+*/
+void RemoveSongGenre(SongAddress song_root, std::string_view song_id, std::string_view genre_id);
+
+/**
+ * Pushes all song node addresses from the binary search tree onto the stack using in-order traversal.
+ * I.S : root is a valid SongTree (may be empty) and stack is a valid Stack.
+ * F.S : All song node addresses from root are pushed onto stack in ascending ID order;
+ *       root remains unchanged.
+ */
+void LoadSongTreeToStack(SongAddress root, Stack &stack);
 
 #endif // SONG_H

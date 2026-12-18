@@ -1,6 +1,8 @@
 #ifndef GENRE_H
 #define GENRE_H
 
+#include "stack.h"
+
 #include <string>
 
 typedef struct GenreElement *GenreAddress;
@@ -95,7 +97,7 @@ void RemoveGenreFirst(GenreList &list, GenreAddress &removed_genre);
  * Removes the last element from the list and stores its address in removed_genre.
  * I.S : list is non-empty.
  * F.S : The former last element is detached and assigned to removed_genre;
- * the preceding element's next becomes nullptr (or list.first becomes nullptr if list becomes empty).
+ *       the preceding element's next becomes nullptr (or list.first becomes nullptr if list becomes empty).
  */
 void RemoveGenreLast(GenreList &list, GenreAddress &removed_genre);
 
@@ -105,5 +107,13 @@ void RemoveGenreLast(GenreList &list, GenreAddress &removed_genre);
  * F.S : The element after target_genre is detached with next set to nullptr and assigned to removed_genre.
 */
 void RemoveGenreAfter(GenreList &list, GenreAddress &target_genre, GenreAddress &removed_genre);
+
+/**
+ * Pushes all genre element addresses from the genre list onto the stack in list order.
+ * I.S : list is a valid GenreList (may be empty) and stack is a valid Stack.
+ * F.S : All genre element addresses from list are pushed onto stack, with the last genre
+ *       in list placed at the top of stack; list remains unchanged.
+ */
+void LoadGenreListToStack(const GenreList &list, Stack &stack);
 
 #endif // GENRE_H

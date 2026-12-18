@@ -11,5 +11,7 @@ add_executable(strukdat
     src/user.cpp
     src/song.cpp
     src/genre.cpp
+    src/stack.cpp
+    src/app.cpp
     src/main.cpp)
 target_include_directories(strukdat PRIVATE include)

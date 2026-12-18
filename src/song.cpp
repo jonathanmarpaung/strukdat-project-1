@@ -157,3 +157,73 @@ void RemoveSong(SongAddress &root, SongAddress &removed_song, std::string_view i
         RemoveCaseFour(root, removed_song);
     }
 }
+
+void AddSongGenre(SongAddress song_root, const GenreList &genre_list, std::string_view song_id, std::string_view genre_id) {
+    SongAddress song = SearchSong(song_root, song_id);
+    if (song == nullptr) {
+        throw std::runtime_error(
+            "[AddSongGenre]: Song ID '" + std::string(song_id) + "' does not exist!"
+        );
+    }
+
+    GenreAddress genre = SearchGenre(genre_list, genre_id);
+    if (genre == nullptr) {
+        throw std::runtime_error(
+            "[AddSongGenre]: Genre ID '" + std::string(genre_id) + "' does not exist!"
+        );
+    }
+
+    if (IsGenreExist(song->genres, genre_id)) {
+        throw std::runtime_error(
+            "[AddSongGenre]: Genre ID '" + std::string(genre_id) + "' is already assigned to this song!"
+        );
+    }
+
+    GenreAddress song_genre = CreateGenreElement(genre->info);
+    InsertGenreLast(song->genres, song_genre);
+}
+
+void RemoveSongGenre(SongAddress song_root, std::string_view song_id, std::string_view genre_id) {
+    SongAddress song = SearchSong(song_root, song_id);
+    if (song == nullptr) {
+        throw std::runtime_error(
+            "[RemoveSongGenre]: Song ID '" + std::string(song_id) + "' does not exist!"
+        );
+    }
+
+    GenreAddress prev_genre = nullptr;
+    GenreAddress target_genre = song->genres.first;
+
+    while (target_genre != nullptr && target_genre->info.id != genre_id) {
+        prev_genre = target_genre;
+        target_genre = target_genre->next;
+    }
+
+    if (target_genre == nullptr) {
+        throw std::runtime_error(
+            "[RemoveSongGenre]: Genre ID '" + std::string(genre_id) + "' does not exist in this song!"
+        );
+    }
+
+    GenreAddress removed_genre = nullptr;
+    if (prev_genre == nullptr) {
+        RemoveGenreFirst(song->genres, removed_genre);
+    } else {
+        RemoveGenreAfter(song->genres, prev_genre, removed_genre);
+    }
+
+    DestroyGenreElement(song->genres, removed_genre);
+}
+
+void LoadSongTreeToStack(SongAddress root, Stack &stack) {
+    if (root == nullptr) {
+        return;
+    }
+
+    LoadSongTreeToStack(root->left, stack);
+    PushStack(
+        stack,
+        CreateStackElement(static_cast<StackInfotype>(root))
+    );
+    LoadSongTreeToStack(root->right, stack);
+}

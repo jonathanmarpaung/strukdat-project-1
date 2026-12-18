@@ -1,6 +1,9 @@
 #ifndef USER_H
 #define USER_H
 
+#include "song.h"
+#include "stack.h"
+
 #include <string>
 
 typedef struct UserElement *UserAddress;
@@ -12,6 +15,7 @@ struct UserInfotype {
 
 struct UserElement {
     UserInfotype info;
+    SongAddress playlist;
     UserAddress next;
     UserAddress prev;
 };
@@ -109,5 +113,31 @@ void RemoveUserLast(UserList &list, UserAddress &removed_user);
  *       list.last is updated if the removed element was the last element.
 */
 void RemoveUserAfter(UserList &list, UserAddress &target_user, UserAddress &removed_user);
+
+/**
+ * Searches for a user by username and a song by id, then inserts a copy of the song
+ * into the user's playlist tree.
+ * I.S : list is a valid UserList, song_root is a valid SongTree, user with username exists in list,
+ *       song with id exists in song_root, and the song is not already in the user's playlist.
+ * F.S : A new SongNode containing the matching song's info is inserted into user->playlist.
+ */
+void AddUserPlaylist(UserList &list, SongAddress song_root, std::string_view username, std::string_view id);
+
+/**
+ * Searches for a user by username, removes the song matching id from the user's playlist tree,
+ * and deallocates the removed song node.
+ * I.S : list is a valid UserList, user with username exists in list,
+ *       and a song with the given id exists in user->playlist.
+ * F.S : The matching song node is removed from user->playlist and deallocated.
+ */
+void RemoveUserPlaylist(UserList &list, std::string username, std::string_view id);
+
+/**
+ * Pushes all user element addresses from the user list onto the stack in list order.
+ * I.S : list is a valid UserList (may be empty) and stack is a valid Stack.
+ * F.S : All user element addresses from list are pushed onto stack, with the last user
+ *       in list placed at the top of stack; list remains unchanged.
+ */
+void LoadUserListToStack(UserList list, Stack &stack);
 
 #endif // USER_H

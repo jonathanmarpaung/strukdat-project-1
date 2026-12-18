@@ -1,5 +1,6 @@
 #include "user.h"
 
+#include <iostream>
 #include <utility>
 #include <stdexcept>
 
@@ -9,11 +10,12 @@ void CreateUserList(UserList &list) {
 }
 
 void DestroyUserList(UserList &list) {
-    UserAddress temp_user;
+    UserAddress user;
 
     while (!IsUserListEmpty(list)) {
-        RemoveUserFirst(list, temp_user);
-        DestroyUserElement(list, temp_user);
+        RemoveUserFirst(list, user);
+        DestroySongTree(user->playlist);
+        DestroyUserElement(list, user);
     }
 }
 
@@ -27,6 +29,8 @@ UserAddress CreateUserElement(UserInfotype info) {
     new_user->info = std::move(info);
     new_user->next = nullptr;
     new_user->prev = nullptr;
+
+    CreateSongTree(new_user->playlist);
 
     return new_user;
 }
@@ -94,7 +98,11 @@ void InsertUserAfter(UserList &list, UserAddress &target_user, UserAddress user)
     }
 
     if (!IsUserExist(list, target_user->info.username)) {
-        throw std::runtime_error("[InsertUserAfter]: Target user does not belong to this list!");
+        throw std::runtime_error(
+            "[InsertUserAfter]: Target user '" + 
+            std::string(target_user->info.username) + 
+            "' does not belong to this list!"
+        );
     }
 
     if (user == nullptr) {
@@ -159,7 +167,11 @@ void RemoveUserAfter(UserList &list, UserAddress &target_user, UserAddress &remo
     }
 
     if (!IsUserExist(list, target_user->info.username)) {
-        throw std::runtime_error("[RemovedUserAfter]: Target user does not belong to this list!");
+        throw std::runtime_error(
+            "[RemovedUserAfter]: Target user '" + 
+            std::string(target_user->info.username) + 
+            "' does not belong to this list!"
+        );
     }
 
     if (target_user->next == nullptr) {
@@ -177,5 +189,61 @@ void RemoveUserAfter(UserList &list, UserAddress &target_user, UserAddress &remo
         list.last = target_user;
     } else {
         target_user->next->prev = target_user;
+    }
+}
+
+void AddUserPlaylist(UserList &list, SongAddress song_root, std::string_view username, std::string_view id) {
+    UserAddress user = SearchUser(list, username);
+    if (user == nullptr) {
+        throw std::runtime_error(
+            "[AddUserPlaylist]: User '" + std::string(username) + "' does not exist!"
+        );
+    }
+
+    SongAddress song = SearchSong(song_root, id);
+    if (song == nullptr) {
+        throw std::runtime_error(
+            "[AddUserPlaylist]: Song ID '" + std::string(id) + "' does not exist!"
+        );
+    }
+
+    if (IsSongExist(user->playlist, id)) {
+        throw std::runtime_error(
+            "[AddUserPlaylist]: Song ID '" + std::string(id) + "' is already in the user's playlist!"
+        );
+    }
+
+    SongAddress playlist_node = CreateSongNode(song->info);
+    InsertSong(user->playlist, playlist_node);
+}
+
+void RemoveUserPlaylist(UserList &list, std::string_view username, std::string_view id) {
+    UserAddress user = SearchUser(list, username);
+    if (user == nullptr) {
+        throw std::runtime_error(
+            "[RemoveUserPlaylist]: User '" + std::string(username) + "' does not exist!"
+        );
+    }
+
+    if (!IsSongExist(user->playlist, id)) {
+        throw std::runtime_error(
+            "[RemoveUserPlaylist]: Song ID '" + std::string(id) + "' does not exist in the user's playlist!"
+        );
+    }
+
+    SongAddress temp_song = nullptr;
+    RemoveSong(user->playlist, temp_song, id);
+    DestroySongNode(user->playlist, temp_song);
+}
+
+void LoadUserListToStack(UserList list, Stack &stack) {
+    UserAddress user_iteration = list.first;
+
+    while (user_iteration != nullptr) {
+        PushStack(
+            stack,
+            CreateStackElement(static_cast<StackInfotype>(user_iteration))
+        );
+        user_iteration = user_iteration->next;
     }
 }
