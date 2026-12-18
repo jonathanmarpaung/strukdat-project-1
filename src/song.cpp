@@ -93,11 +93,6 @@ void RemoveCaseOne(SongAddress &root, SongAddress &removed_song) {
     root = nullptr;
 }
 
-void RemoveCaseOne(SongAddress &root, SongAddress &removed_song) {
-    removed_song = root;
-    root = nullptr;
-}
-
 void RemoveCaseTwo(SongAddress &root, SongAddress &removed_song) {
     removed_song = root;
     root = root->left;
