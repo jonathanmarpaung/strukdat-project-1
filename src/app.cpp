@@ -43,7 +43,10 @@ void AppRun() {
 
         std::cout << "Username: " << user->info.username << std::endl;
         std::cout << "Fullname: " << user->info.fullname << std::endl;
-        std::cout << std::endl;
+        
+        if (!IsStackEmpty(user_stack)) {
+            std::cout << std::endl;
+        }
     }
 
     DestroyStack(user_stack);

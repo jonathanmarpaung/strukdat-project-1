@@ -1,6 +1,5 @@
 #include "user.h"
 
-#include <iostream>
 #include <utility>
 #include <stdexcept>
 
@@ -14,6 +13,7 @@ void DestroyUserList(UserList &list) {
 
     while (!IsUserListEmpty(list)) {
         RemoveUserFirst(list, user);
+        DestroyPlayer(user->player);
         DestroySongTree(user->playlist);
         DestroyUserElement(list, user);
     }
@@ -31,6 +31,7 @@ UserAddress CreateUserElement(UserInfotype info) {
     new_user->prev = nullptr;
 
     CreateSongTree(new_user->playlist);
+    CreatePlayer(new_user->player);
 
     return new_user;
 }
@@ -246,4 +247,15 @@ void LoadUserListToStack(UserList list, Stack &stack) {
         );
         user_iteration = user_iteration->next;
     }
+}
+
+Player &GetUserPlayer(const UserList &list, std::string_view username) {
+    UserAddress user = SearchUser(list, username);
+    if (user == nullptr) {
+        throw std::runtime_error(
+            "[GetUserPlayer]: User '" + std::string(username) + "' does not exist!"
+        );
+    }
+
+    return user->player;
 }

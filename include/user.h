@@ -3,6 +3,7 @@
 
 #include "song.h"
 #include "stack.h"
+#include "player.h"
 
 #include <string>
 
@@ -16,6 +17,7 @@ struct UserInfotype {
 struct UserElement {
     UserInfotype info;
     SongAddress playlist;
+    Player player;
     UserAddress next;
     UserAddress prev;
 };
@@ -139,5 +141,12 @@ void RemoveUserPlaylist(UserList &list, std::string username, std::string_view i
  *       in list placed at the top of stack; list remains unchanged.
  */
 void LoadUserListToStack(UserList list, Stack &stack);
+
+/**
+ * Searches for a user by username and returns a reference to their Player instance.
+ * I.S : list is a valid UserList and a user with the given username exists in list.
+ * F.S : Returns a direct reference to user->player without copying its internal queue or history.
+ */
+Player &GetUserPlayer(const UserList &list, std::string_view username);
 
 #endif // USER_H
