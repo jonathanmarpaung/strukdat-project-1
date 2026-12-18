@@ -1,163 +1,113 @@
-#ifndef CORE_INCLUDE_USER_H_
-#define CORE_INCLUDE_USER_H_
-
-// NOTE: Implementasi user menggunakan double linked list
-
-#include "song.h"
+#ifndef USER_H
+#define USER_H
 
 #include <string>
 
-struct UserElement;
-typedef UserElement *UserAddress;
+typedef struct UserElement *UserAddress;
 
-struct UserInfoType {
-  std::string username;
-  std::string name;
-  std::string type;
+struct UserInfotype {
+    std::string username;
+    std::string fullname;
 };
 
 struct UserElement {
-  UserInfoType info;
-  SongList playlist;
-  UserAddress next;
-  UserAddress prev;
+    UserInfotype info;
+    UserAddress next;
+    UserAddress prev;
 };
 
 struct UserList {
-  UserAddress first;
-  UserAddress last;
+    UserAddress first;
+    UserAddress last;
 };
 
 /**
- * Menginisialisasi user list
- * I.S : sebuah user list
- * F.S : element first dan last menjadi nullptr
+ * Initializes an empty doubly-linked user list.
+ * I.S : list is uninitialized or contains arbitrary pointers.
+ * F.S : list is empty (list.first == nullptr and list.last == nullptr).
  */
-void initializeUserList(UserList &list);
+void CreateUserList(UserList &list);
 
 /**
- * Menghancurkan user list
- * I.S : sebuah user list
- * F.S : semua user pada list akan dilepaskan dan dihancurkan
+ * Removes and deallocates all elements in the user list.
+ * I.S : list may be empty or contain one or more elements.
+ * F.S : All elements are deallocated and list is empty (list.first == nullptr and list.last == nullptr).
  */
-void destroyUserList(UserList &list);
+void DestroyUserList(UserList &list);
 
 /**
- * Menampilkan semua user pada list
- * I.S : sebuah user list
- * F.S : menampilkan informasi untuk setiap user pada list
+ * Checks whether the user list contains any elements.
  */
-void dumpUserList(UserList list);
+bool IsUserListEmpty(UserList list);
 
 /**
- * Mengecek apakah user list kosong atau tidak dimana akan memberikan
- * hasil "true" jika kosong dan "false" jika tidak kosong
+ * Allocates and returns a new UserElement initialized with the given user info,
+ * with next and prev pointers set to nullptr.
  */
-bool isUserListEmpty(UserList list);
+UserAddress CreateUserElement(UserInfotype info);
 
 /**
- * Mencari address user yang diingikan berdasarkan username dan akan
- * memberikan address yang dituju jika user ditemukan dan "nullptr"
- * jika tidak ditemukan.
+ * Deallocates a detached UserElement and resets its pointer to nullptr.
+ * I.S : user is a valid detached element (not present in list) or nullptr.
+ * F.S : Memory allocated for user is freed and user is set to nullptr.
  */
-UserAddress searchUser(UserList list, std::string username);
+void DestroyUserElement(UserList list, UserAddress &user);
 
 /**
- * Mengecek apakah user ada pada list dimana akan memberikan hasil
- * "true" jika ditemukan dan "false" jika tidak ditemukan
+ * Searches the list for a user matching the given username and returns its address,
+ * or nullptr if not found.
  */
-bool doesUserExist(UserList list, std::string username);
+UserAddress SearchUser(UserList list, std::string_view username);
 
 /**
- * Membuat user element baru dan akan memberikan hasil dalam
- * UserAddress.
+ * Checks whether a user with the given username exists in the list.
  */
-UserAddress createUserElement(std::string username, std::string name,
-                              std::string type);
+bool IsUserExist(UserList list, std::string_view username);
 
 /**
- * Mengubah tipe pada sebuah user
- * I.S : user list, username, dan tipe baru ("free" atau "premium")
- * F.S : tipe akun user dengan username yang ditargetkan akan berubah sesuai
- *       dengan tipe yang diberikan
+ * Inserts a user element at the beginning of the list.
+ * I.S : list may be empty or contain existing elements; user is a valid allocated element.
+ * F.S : user becomes the first element of list (list.first == user).
  */
-void setUserType(UserList &list, std::string username, std::string new_type);
+void InsertUserFirst(UserList &list, UserAddress user);
 
 /**
- * Mengubah nama pada sebuah user
- * I.S : user list, username, dan nama baru
- * F.S : nama pada sebuah user yang ditargetkan akan berubah sesuai dengan
- *       nama yang diberikan
+ * Inserts a user element at the end of the list.
+ * I.S : list may be empty or contain existing elements; user is a valid allocated element.
+ * F.S : user becomes the last element of list (list.last == user).
  */
-void setUserName(UserList &list, std::string username, std::string new_name);
+void InsertUserLast(UserList &list, UserAddress user);
 
 /**
- * Menambahkan user baru pada list
- * I.S : user list, result, username (unique), dan nama
- * F.S : user baru akan masuk ke list dengan tipe akun default "free" dan
- *       jika username sudah digunakan maka proses akan dibatalkan.
+ * Inserts a user element immediately after target_user in the list.
+ * I.S : list is non-empty, target_user exists in list, and user is a valid allocated element.
+ * F.S : user is linked right after target_user; 
+ *       list.last is updated if target_user was the last element.
  */
-void registerUser(UserList &list, std::string username, std::string name);
+void InsertUserAfter(UserList &list, UserAddress &target_user, UserAddress user);
 
 /**
- * Menghapus user pada list
- * I.S : user list, result dan username
- * F.S : user yang ditargetkan akan dihapus dari list dan dihancurkan
+ * Removes the first element from the list and stores its address in removed_user.
+ * I.S : list is non-empty.
+ * F.S : The former first element is detached and assigned to removed_user; 
+ *       list.first points to the next element (or nullptr if list becomes empty).
  */
-void deactivateUser(UserList &list, std::string username);
+void RemoveUserFirst(UserList &list, UserAddress &removed_user);
 
 /**
- * Menambahkan user element baru ke posisi terdepan list
- * I.S : user list dan user element baru
- * F.S : user element ditambahkan ke posisi yang paling di depan
+ * Removes the last element from the list and stores its address in removed_user.
+ * I.S : list is non-empty.
+ * F.S : The former last element is detached and assigned to removed_user; 
+ *       list.last points to the previous element (or nullptr if list becomes empty).
  */
-void insertUserFirst(UserList &list, UserAddress new_user);
+void RemoveUserLast(UserList &list, UserAddress &removed_user);
 
 /**
- * Menambahkan user element baru ke posisi belakang list
- * I.S : user list dan user element baru
- * F.S : user element ditambahkan ke posisi yang paling belakang
- */
-void insertUserLast(UserList &list, UserAddress new_user);
+ * Removes the element immediately following target_user and stores its address in removed_user.
+ * I.S : list is non-empty, target_user exists in list, and target_user->next is not nullptr.
+ * F.S : The element after target_user is detached and assigned to removed_user; 
+ *       list.last is updated if the removed element was the last element.
+*/
+void RemovedUserAfter(UserList &list, UserAddress &target_user, UserAddress &removed_user);
 
-/**
- * Menambahkan user element baru setelah user yang ditargetkan
- * I.S : user list dan user element baru
- * F.S : user element ditambahkan setelah user yang ditargetkan
- */
-void insertUserAfter(UserList &list, UserAddress target, UserAddress new_user);
-
-/**
- * Mengeluarkan user di posisi pertama dari list
- * I.S : user list dan "refrensi" ke lokasi user
- * F.S : user di posisi pertama sudah dikeluarkan dan diberikan
- *       melalui "refrenrensi" user
- */
-void removeFirstUser(UserList &list, UserAddress &out);
-
-/**
- * Mengeluarkan user di posisi paling belakang list
- * I.S : user list dan "refrensi" ke lokasi user
- * F.S : user di posisi paling belakang sudah dikeluarkan dan diberikan
- *       melalui "refrenrensi" user
- */
-void removeLastUser(UserList &list, UserAddress &out);
-
-/**
- * Mengeluarkan user dari list dimana posisinya terletak setelah user
- * yang ditargetkan
- * I.S : user list, user yang ditargetkan, dan "renfrensi" ke lokasi user
- * F.S : user dengan posisi setelah dari user yang ditargetkan sudah di
- * keluarkan dari list
- */
-void removeAfterUser(UserList &list, UserAddress target, UserAddress &out);
-
-/**
- * Menambahkan playlist user
- * I.S : user list, song list, username, id lagu
- * F.S : playlist user bertambah
- */
-void addSongToUserPlaylist(UserList &user_list, SongList song_list,
-                           std::string username, std::string song_id);
-
-#endif // CORE_INCLUDE_USER_H_
+#endif // USER_H

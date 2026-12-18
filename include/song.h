@@ -1,166 +1,75 @@
-#ifndef CORE_INCLUDE_SONG_H_
-#define CORE_INCLUDE_SONG_H_
+#ifndef SONG_H
+#define SONG_H
 
-// NOTE: Implementasi song menggunakan binary tree
-// NOTE: Implementasi binary tree akan disimiliarkan dengan SLL dan DLL
-
-#include "genre.h"
 #include <string>
 
-struct SongNode;
-typedef SongNode *SongAddress;
+typedef struct SongNode *SongAddress;
 
-struct SongInfoType {
-  std::string id;
-  std::string title;
-  std::string artist;
-  int duration;
+struct SongInfotype {
+    std::string id;
+    std::string title;
+    std::string artist;
+    int duration;
 };
 
 struct SongNode {
-  SongInfoType info;
-  GenreList genres;
-  SongAddress left;
-  SongAddress right;
-};
-
-struct SongList {
-  SongAddress node;
+    SongInfotype info;
+    SongAddress left;
+    SongAddress right;
 };
 
 /**
- * Menginisialisasi song list
- * I.S : sebuah song list
- * F.S : element node pada song list menjadi "nullptr"
+ * Initializes an empty binary search tree for songs.
+ * I.S : root is uninitialized or contains an arbitrary pointer.
+ * F.S : root is set to nullptr (tree is empty).
  */
-void initializeSongList(SongList &list);
+void CreateSongTree(SongAddress &root);
 
 /**
- * Menghancurkan semua song di song list
- * I.S : sebuah song list
- * F.S : semua song pada list akan dilepaskan dan dihancurkan
+ * Recursively deallocates all nodes in the song binary search tree and sets root to nullptr.
+ * I.S : root is a valid BST (may be empty).
+ * F.S : All nodes in the tree are deallocated and root is set to nullptr.
  */
-void destroySongList(SongList &list);
+void DestroySongTree(SongAddress &root);
 
 /**
- * Menghancurkan semua song node yang ada
- * I.S : sebuah tree node
- * F.S : semua song pada tree akan dihancurkan
+ * Allocates and returns a new SongNode initialized with the given song info,
+ * with left and right child pointers set to nullptr.
  */
-void destroyAllSongNode(SongAddress &node);
+SongAddress CreateSongNode(SongInfotype info);
 
 /**
- * Menampilkan informasi song di node dan berlanjut hingga childern yang
- * dimiliki
- * I.S : sebuah song node
- * F.S : menampilkan semua informasi song di node dan childernnya
+ * Deallocates a detached SongNode and resets its pointer to nullptr.
+ * I.S : node is a valid detached node (not present in root) or nullptr.
+ * F.S : Memory allocated for node is freed and node is set to nullptr.
  */
-void dumpSongNode(SongAddress node);
+void DestroySongNode(SongAddress root, SongAddress &node);
 
 /**
- * Menampilkan informasi song pada semua song di list
- * I.S : sebuah song list
- * F.S : menampilkan semua informasi song di song list
+ * Searches the song tree for a node matching the given id and returns its address,
+ * or nullptr if not found.
  */
-void dumpSongList(SongList &list);
+SongAddress SearchSong(SongAddress root, std::string_view id);
 
 /**
- * Mengecek apakah song list kosong atau tidak dan akan mengembalikan
- * "true" jika kosong dan "false" jika tidak kosong.
+ * Checks whether a song with the given id exists in the tree.
  */
-bool isSongListEmpty(SongList list);
+bool IsSongExist(SongAddress root, std::string_view id);
 
 /**
- * Mencari song pada node tree dan akan mengembalikan address song
- * jika ditemukan dan "nullptr" jika tidak ditemukan.
+ * Inserts a new song node into the binary search tree ordered by song id.
+ * I.S : root may be nullptr or point to a valid BST; song is a valid allocated node with a unique id.
+ * F.S : song is inserted at its proper BST position maintaining the binary search tree property.
  */
-SongAddress findSongNode(SongAddress node, std::string id);
+void InsertSong(SongAddress &root, SongAddress song);
 
 /**
- * Mengecek apakah song ada di list dan akan mengembalikan "true"
- * jika ditemukan dan "false" jika tidak ditemukan.
+ * Searches for a song node with the given id, detaches it from the binary search tree,
+ * and stores its address in removed_song while maintaining the BST property.
+ * I.S : root is a valid BST (may be empty) and a song node with the given id exists in the tree.
+ * F.S : The matching node is detached from the tree with left and right set to nullptr,
+ *       assigned to removed_song, and root remains a valid BST (or becomes nullptr if the tree becomes empty).
  */
-bool doesSongExist(SongList list, std::string id);
+void RemoveSong(SongAddress &root, SongAddress &removed_song, std::string_view id);
 
-/**
- * Mencari song pada list dan akan mengembalikan address song jika
- * ditemukan dan "nullptr" jika tidak ditemukan.
- */
-SongAddress searchSong(SongList list, std::string id);
-
-/**
- * Membuat song node dari informasi yang diberikan dan akan mengembalikannya
- * sebagai song address.
- */
-SongAddress createSongNode(std::string id, std::string title,
-                           std::string artist, int duration);
-
-/**
- * Menambahkan song node baru di node tree
- * I.S : song node dan song node baru
- * F.S : menambahkan song node baru ke parent atau root, dimana
- *       jika parent akan diisi bila childern masih "nullptr"
- *       dengan aturan kiri untuk id song baru lebih kecil
- *       dibandingkan id parent, dan kanan jika lebih besar.
- */
-void insertSongNode(SongAddress &node, SongAddress new_song);
-
-/**
- * Menambahkan song baru ke list
- * I.S : song list, id, judul, artist, dan durasi
- * F.S : song baru telah ditambahkan ke list
- */
-void addSong(SongList &list, std::string id, std::string title,
-             std::string artist, int duration);
-
-/**
- * Menemuan song node dengan id terendah yang ada di tree
- */
-SongAddress findMinSongNode(SongAddress node);
-
-/**
- * Mengeluarkan song dengan id yang ditargetkan dari tree node
- * dan menghancurkannya
- */
-SongAddress deleteSongNode(SongAddress &node, std::string id);
-
-/**
- * Mengeluarkan song dari list dan menghancurkannya
- * I.S : song list dan id lagu yang ingin dihapus
- * F.S : mengeluarkan song dengan id yang ditargetkan dari list dan
- *       menghancurkannya
- */
-void deleteSong(SongList &list, std::string id);
-
-/**
- * Memperbarui nama artist dari sebuah song
- * I.S : song list, id song, dan nama artis baru
- * F.S : nama artis pada song yang ditargetkan akan berubah sesuai
- *       dengan nama artis baru yang diberikan
- */
-void updateSongArtist(SongList &list, std::string id, std::string new_artist);
-
-/**
- * Memperbarui judul dari sebuah song
- * I.S : song list, id song, dan judul baru
- * F.S : judul pada sebuah song yang ditargetkan akan berubah sesuai dengan
- *       jdul baru yang diberikan
- */
-void updateSongTitle(SongList &list, std::string id, std::string new_title);
-
-/**
- * Memperbarui durasi pada sebuah song
- * I.S : sebuah song list, id song, dan durasi baru
- * F.S : durasi padaa song yang ditargetkan akan berubah sesuai dengan durasi
- *       baru yang diberikan
- */
-void updateSongDuration(SongList &list, std::string id, int new_duration);
-
-/**
- * Menambahkan genre pada sebuah song
- * I.S : sebuah song list, id song, dan nama genre
- * F.S : genre baru akan ditambahkan pada song yang ditargetkan
- */
-void addGenreToSong(SongList &list, std::string id, std::string genre_name);
-
-#endif // CORE_INCLUDE_SONG_H_
+#endif // SONG_H

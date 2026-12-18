@@ -1,214 +1,164 @@
 #include "song.h"
 
-#include <iostream>
+#include <utility>
+#include <stdexcept>
 
-void initializeSongList(SongList &list) { 
-  list.node = nullptr; 
+void CreateSongTree(SongAddress &root) {
+    root = nullptr;
 }
 
-void destroySongList(SongList &list) { 
-  destroyAllSongNode(list.node); 
+void DestroySongTree(SongAddress &root) {
+    if (root == nullptr) {
+        return;
+    }
+
+    DestroySongTree(root->left);
+    DestroySongTree(root->right);
+
+    SongAddress node = root;
+    root = nullptr;
+    
+    delete node;
 }
 
-void destroyAllSongNode(SongAddress &node) {
-  SongAddress temp;
+SongAddress CreateSongNode(SongInfotype info) {
+    SongAddress new_song = new SongNode;
 
-  if (node != nullptr) {
-    if (node->left != nullptr) {
-      destroyAllSongNode(node->left);
-      node->left = nullptr;
+    new_song->info = std::move(info);
+    new_song->left = nullptr;
+    new_song->right = nullptr;
+
+    return new_song;
+}
+
+void DestroySongNode(SongAddress root, SongAddress &node) {
+    if (node == nullptr) {
+        return;
     }
 
-    if (node->right != nullptr) {
-      destroyAllSongNode(node->right);
-      node->right = nullptr;
+    if (IsSongExist(root, node->info.id)) {
+        throw std::runtime_error("[DestroySongNode]: Cannot destroy node while still in tree!");
     }
 
-    temp = node;
-    destroyGenreList(temp->genres);
-    delete temp;
+    delete node;
     node = nullptr;
-  }
 }
 
-void dumpSongNode(SongAddress node) {
-  if (node != nullptr) {
-    std::cout << "ID: " << node->info.id << std::endl;
-    std::cout << "Title: " << node->info.title << std::endl;
-    std::cout << "Artist: " << node->info.artist << std::endl;
-    std::cout << "Duration: " << node->info.duration << " minutes" << std::endl;
-    std::cout << "Genres: ";
-    dumpGenreList(node->genres);
-    std::cout << std::endl;
-
-    if (node->left != nullptr) {
-      dumpSongNode(node->left);
+SongAddress SearchSong(SongAddress root, std::string_view id) {
+    if (root == nullptr) {
+        return nullptr;
     }
 
-    if (node->right != nullptr) {
-      dumpSongNode(node->right);
-    }
-  }
-}
-
-void dumpSongList(SongList &list) { dumpSongNode(list.node); }
-
-bool isSongListEmpty(SongList list) { return list.node == nullptr; }
-
-SongAddress findSongNode(SongAddress node, std::string id) {
-  SongAddress song;
-
-  song = nullptr;
-
-  if (node != nullptr) {
-    if (node->info.id == id) {
-      song = node;
-    } else if (id < node->info.id) {
-      song = findSongNode(node->left, id);
+    if (id == root->info.id) {
+        return root;
+    } else if (id < root->info.id) {
+        return SearchSong(root->left, id);
     } else {
-      song = findSongNode(node->right, id);
+        return SearchSong(root->right, id);
     }
-  }
-
-  return song;
 }
 
-bool doesSongExist(SongList list, std::string id) {
-  return findSongNode(list.node, id) != nullptr;
+bool IsSongExist(SongAddress root, std::string_view id) {
+    return SearchSong(root, id) != nullptr;
 }
 
-SongAddress searchSong(SongList list, std::string id) {
-  return findSongNode(list.node, id);
-}
+void InsertSong(SongAddress &root, SongAddress song) {
+    if (song == nullptr) {
+        throw std::invalid_argument("[InsertSong]: Song node cannot be nullptr!");
+    }
 
-SongAddress createSongNode(std::string id, std::string title,
-                           std::string artist, int duration) {
-  SongAddress new_node = new SongNode;
-  new_node->info.id = id;
-  new_node->info.title = title;
-  new_node->info.artist = artist;
-  new_node->info.duration = duration;
-  initializeGenreList(new_node->genres);
-  new_node->left = nullptr;
-  new_node->right = nullptr;
-  return new_node;
-}
+    if (root == nullptr) {
+        root = song;
+        return;
+    }
 
-void insertSongNode(SongAddress &node, SongAddress new_song) {
-  if (node == nullptr) {
-    node = new_song;
-  } else {
-    if (new_song->info.id < node->info.id) {
-      insertSongNode(node->left, new_song);
+    if (song->info.id == root->info.id) {
+        throw std::runtime_error("[InsertSong]: Song with this ID already exists!");
+    } else if (song->info.id < root->info.id) {
+        InsertSong(root->left, song);
     } else {
-      insertSongNode(node->right, new_song);
+        InsertSong(root->right, song);
     }
-  }
 }
 
-void addSong(SongList &list, std::string id, std::string title,
-             std::string artist, int duration) {
-  SongAddress new_song;
-
-  if (!doesSongExist(list, id)) {
-    new_song = createSongNode(id, title, artist, duration);
-    insertSongNode(list.node, new_song);
-  } else {
-    std::cout << "Song dengan ID '" << id << "' sudah ada di list!"
-              << std::endl;
-  }
-}
-
-SongAddress findMinSongNode(SongAddress node) {
-  SongAddress min_node;
-
-  min_node = node;
-  if (node != nullptr) {
-    if (node->left != nullptr) {
-      min_node = findMinSongNode(node->left);
+SongAddress &FindMinSongNode(SongAddress &root) {
+    if (root != nullptr && root->left != nullptr) {
+        return FindMinSongNode(root->left);
     }
-  }
-
-  return min_node;
+    return root;
 }
 
-SongAddress deleteSongNode(SongAddress &node, std::string id) {
-  SongAddress temp;
+void RemoveCaseOne(SongAddress &root, SongAddress &removed_song) {
+    removed_song = root;
+    root = nullptr;
+}
 
-  if (node != nullptr) {
-    // search phase
-    if (id < node->info.id) {
-      node->left = deleteSongNode(node->left, id);
-    } else if (id > node->info.id) {
-      node->right = deleteSongNode(node->right, id);
+void RemoveCaseOne(SongAddress &root, SongAddress &removed_song) {
+    removed_song = root;
+    root = nullptr;
+}
+
+void RemoveCaseTwo(SongAddress &root, SongAddress &removed_song) {
+    removed_song = root;
+    root = root->left;
+
+    // clear connection to other node
+    removed_song->left = nullptr;
+}
+
+void RemoveCaseThree(SongAddress &root, SongAddress &removed_song) {
+    removed_song = root;
+    root = root->right;
+
+    // clear connection to other node
+    removed_song->right = nullptr;
+}
+
+void RemoveCaseFour(SongAddress &root, SongAddress &removed_song) {
+    SongAddress &min_ref = FindMinSongNode(root->right);
+    SongAddress successor;
+
+    // detach successor from its old position (it has no left child)
+    if (removed_song->right == nullptr) {
+        RemoveCaseOne(min_ref, successor);
+    } else {
+        RemoveCaseThree(min_ref, successor);
     }
 
-    // delete phase
-    else {
-      if (node->left == nullptr && node->right == nullptr) {
-        delete node;
-        node = nullptr;
-      } else if (node->right == nullptr) {
-        temp = node;
-        node = node->left;
-        destroyGenreList(temp->genres);
-        delete temp;
-      } else if (node->left == nullptr) {
-        temp = node;
-        node = node->right;
-        destroyGenreList(temp->genres);
-        delete temp;
-      } else {
-        temp = findMinSongNode(node->right);
-        node->info = temp->info;
+    // replace root with successor
+    removed_song = root;    
+    root->left = removed_song->left;
+    root->right = removed_song->right;
+    root = successor;
 
-        destroyGenreList(node->genres);
-        node->genres = temp->genres;
+    // clear connections to other nodes
+    removed_song->left = nullptr;
+    removed_song->right = nullptr;
 
-        initializeGenreList(temp->genres);
-        node->right = deleteSongNode(node->right, node->info.id);
-      }
+}
+
+void RemoveSong(SongAddress &root, SongAddress &removed_song, std::string_view id) {
+    if (root == nullptr) {
+        throw std::runtime_error("[RemoveSong]: Song with this ID was not found!");
     }
-  }
 
-  return node;
-}
+    if (root == nullptr) {
+        return;
+    }
 
-void deleteSong(SongList &list, std::string id) {
-  deleteSongNode(list.node, id);
-}
+    if (id < root->info.id) {
+        return RemoveSong(root->left, removed_song, id);
+    } else if (id > root->info.id) {
+        return RemoveSong(root->right, removed_song, id);
+    }
 
-void updateSongArtist(SongList &list, std::string id, std::string new_artist) {
-  SongAddress song;
-
-  if (doesSongExist(list, id)) {
-    song = searchSong(list, id);
-    song->info.artist = new_artist;
-  }
-}
-
-void updateSongTitle(SongList &list, std::string id, std::string new_title) {
-  SongAddress song;
-
-  if (doesSongExist(list, id)) {
-    song = searchSong(list, id);
-    song->info.title = new_title;
-  }
-}
-
-void updateSongDuration(SongList &list, std::string id, int new_duration) {
-  SongAddress song;
-
-  if (doesSongExist(list, id)) {
-    song = searchSong(list, id);
-    song->info.duration = new_duration;
-  }
-}
-void addGenreToSong(SongList &list, std::string id, std::string genre_name) {
-  SongAddress song;
-
-  song = searchSong(list, id);
-  if (song != nullptr) {
-    addGenre(song->genres, genre_name);
-  }
+    if (root->left == nullptr && root->right == nullptr) {
+        RemoveCaseOne(root, removed_song);
+    } else if (root->right == nullptr) {
+        RemoveCaseTwo(root, removed_song);
+    } else if (root->left == nullptr) {
+        RemoveCaseThree(root, removed_song);
+    } else {
+        RemoveCaseFour(root, removed_song);
+    }
 }

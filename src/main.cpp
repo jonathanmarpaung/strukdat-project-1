@@ -1,63 +1,19 @@
-#include "menu.h"
-#include "song.h"
 #include "user.h"
 
 #include <iostream>
-#include <string>
-
-Menu menu;
-UserList user_list;
-SongList song_list;
-
-void showUser();
-void addUser();
-void removeUser();
+#include <stdexcept>
 
 int main() {
-  initializeMenu(menu);
-  initializeUserList(user_list);
-  initializeSongList(song_list);
+    UserList user_list;
+    UserAddress user_temp;
+    CreateUserList(user_list);
 
-  addMenuItem(menu, "Tampilkan users", showUser);
-  addMenuItem(menu, "Tambah user", addUser);
-  addMenuItem(menu, "Hapus user", removeUser);
-  executeMenu(menu);
+    try {
+        RemoveUserFirst(user_list, user_temp);
+    } catch(const std::exception &e) {
+        std::cerr << e.what() << std::endl;
+    }
 
-  destroySongList(song_list);
-  destroyUserList(user_list);
-  return 0;
-}
-
-void showUser() {
-  if (isUserListEmpty(user_list)) {
-    std::cout << "Belum ada user pada list" << std::endl;
-    std::cout << std::endl;
-  } else {
-    dumpUserList(user_list);
-  }
-}
-
-void addUser() {
-  std::string name, username;
-
-  std::cout << "Form user register" << std::endl;
-  std::cout << "Masukkan username         : ";
-  std::getline(std::cin, username);
-
-  std::cout << "Masukan nama panjang anda : ";
-  std::getline(std::cin, name);
-
-  std::cout << std::endl;
-  registerUser(user_list, username, name);
-}
-
-void removeUser() {
-  std::string username;
-
-  std::cout << "Form deactivate user" << std::endl;
-  std::cout << "Masukkan username         : ";
-  std::getline(std::cin, username);
-
-  std::cout << std::endl;
-  deactivateUser(user_list, username);
+    DestroyUserList(user_list);
+    return 0;
 }

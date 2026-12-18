@@ -1,0 +1,20 @@
+[
+{
+  "directory": "C:/Users/jonathanmarp/Documents/Kuliah/Semester 3/Struktur Data/Tugas Kelompok/strukdat-project-1/build",
+  "command": "C:\\PROGRA~1\\CODEBL~1\\MinGW\\bin\\C__~1.EXE -I\"C:/Users/jonathanmarp/Documents/Kuliah/Semester 3/Struktur Data/Tugas Kelompok/strukdat-project-1/include\" -g -std=c++17 -o CMakeFiles\\strukdat.dir\\src\\user.cpp.obj -c \"C:\\Users\\jonathanmarp\\Documents\\Kuliah\\Semester 3\\Struktur Data\\Tugas Kelompok\\strukdat-project-1\\src\\user.cpp\"",
+  "file": "C:\\Users\\jonathanmarp\\Documents\\Kuliah\\Semester 3\\Struktur Data\\Tugas Kelompok\\strukdat-project-1\\src\\user.cpp",
+  "output": "CMakeFiles\\strukdat.dir\\src\\user.cpp.obj"
+},
+{
+  "directory": "C:/Users/jonathanmarp/Documents/Kuliah/Semester 3/Struktur Data/Tugas Kelompok/strukdat-project-1/build",
+  "command": "C:\\PROGRA~1\\CODEBL~1\\MinGW\\bin\\C__~1.EXE -I\"C:/Users/jonathanmarp/Documents/Kuliah/Semester 3/Struktur Data/Tugas Kelompok/strukdat-project-1/include\" -g -std=c++17 -o CMakeFiles\\strukdat.dir\\src\\song.cpp.obj -c \"C:\\Users\\jonathanmarp\\Documents\\Kuliah\\Semester 3\\Struktur Data\\Tugas Kelompok\\strukdat-project-1\\src\\song.cpp\"",
+  "file": "C:\\Users\\jonathanmarp\\Documents\\Kuliah\\Semester 3\\Struktur Data\\Tugas Kelompok\\strukdat-project-1\\src\\song.cpp",
+  "output": "CMakeFiles\\strukdat.dir\\src\\song.cpp.obj"
+},
+{
+  "directory": "C:/Users/jonathanmarp/Documents/Kuliah/Semester 3/Struktur Data/Tugas Kelompok/strukdat-project-1/build",
+  "command": "C:\\PROGRA~1\\CODEBL~1\\MinGW\\bin\\C__~1.EXE -I\"C:/Users/jonathanmarp/Documents/Kuliah/Semester 3/Struktur Data/Tugas Kelompok/strukdat-project-1/include\" -g -std=c++17 -o CMakeFiles\\strukdat.dir\\src\\main.cpp.obj -c \"C:\\Users\\jonathanmarp\\Documents\\Kuliah\\Semester 3\\Struktur Data\\Tugas Kelompok\\strukdat-project-1\\src\\main.cpp\"",
+  "file": "C:\\Users\\jonathanmarp\\Documents\\Kuliah\\Semester 3\\Struktur Data\\Tugas Kelompok\\strukdat-project-1\\src\\main.cpp",
+  "output": "CMakeFiles\\strukdat.dir\\src\\main.cpp.obj"
+}
+]
