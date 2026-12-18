@@ -134,7 +134,7 @@ void RemoveCaseFour(SongAddress &root, SongAddress &removed_song) {
 
 void RemoveSong(SongAddress &root, SongAddress &removed_song, std::string_view id) {
     if (root == nullptr) {
-        throw std::runtime_error("[RemoveSong]: Song with this ID was not found!");
+        throw std::runtime_error("[RemoveSong]: Song with this ID '" + std::string(id) + "' was not found!");
     }
 
     if (root == nullptr) {

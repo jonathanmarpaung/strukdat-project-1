@@ -108,6 +108,6 @@ void RemoveUserLast(UserList &list, UserAddress &removed_user);
  * F.S : The element after target_user is detached and assigned to removed_user; 
  *       list.last is updated if the removed element was the last element.
 */
-void RemovedUserAfter(UserList &list, UserAddress &target_user, UserAddress &removed_user);
+void RemoveUserAfter(UserList &list, UserAddress &target_user, UserAddress &removed_user);
 
 #endif // USER_H

@@ -149,7 +149,7 @@ void RemoveUserLast(UserList &list, UserAddress &removed_user) {
     }
 }
 
-void RemovedUserAfter(UserList &list, UserAddress &target_user, UserAddress &removed_user) {
+void RemoveUserAfter(UserList &list, UserAddress &target_user, UserAddress &removed_user) {
     if (IsUserListEmpty(list)) {
         throw std::runtime_error("[RemovedUserAfter]: Cannot remove user from an empty list!");
     }

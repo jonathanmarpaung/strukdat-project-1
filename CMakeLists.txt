@@ -10,5 +10,6 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 add_executable(strukdat 
     src/user.cpp
     src/song.cpp
+    src/genre.cpp
     src/main.cpp)
 target_include_directories(strukdat PRIVATE include)
