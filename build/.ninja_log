@@ -1,6 +1,0 @@
-# ninja log v6
-3	299	8192657732778188	CMakeFiles/core.dir/src/user.cpp.obj	abf891f46dbf64ab
-301	393	8192657735758433	libcore.a	2d82dacc565b3a17
-17	327	8192718992516301	CMakeFiles/strukdat.dir/src/main.cpp.obj	df428e74b627bd9b
-20	369	8192717306776153	CMakeFiles/strukdat.dir/src/user.cpp.obj	51e4a625ef05e9b2
-328	429	8192718995615239	strukdat.exe	e42b57962264cd8a
