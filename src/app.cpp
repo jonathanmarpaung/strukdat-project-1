@@ -3,57 +3,98 @@
 #include "song.h"
 #include "genre.h"
 #include "stack.h"
+#include "menu.h"
 
+#include <exception>
 #include <iostream>
+#include <stdexcept>
 
+Menu menu;
 UserList user_list;
 GenreList genre_list;
 SongAddress song_root;
 
+bool running;
+
 void AppInit() {
+    CreateMenu(menu);
     CreateUserList(user_list);
     CreateSongTree(song_root);
     CreateGenreList(genre_list);
+}
 
-    InsertUserLast(user_list, CreateUserElement({
-        .username = "altersaber303",
-        .fullname = "R Bhumi Niscala Nirwasita"
-    }));
+void AppSetup() {
+    running = true;
 
-    InsertUserLast(user_list, CreateUserElement({
-        .username = "vunyxxx",
-        .fullname = "Idhar Krisnayudha"
-    }));
+    AddMenuItem(menu, CreateMenuItem({"1", "Insert user", [&]() {
+        std::string username, fullname;
 
-    InsertUserLast(user_list, CreateUserElement({
-        .username = "jonathanmarp",
-        .fullname = "Jonathan Gilbert Marpaung"
-    }));
+        std::cout << "\nForm Insert User" << std::endl;
+
+        std::cout << "Enter username: ";
+        std::getline(std::cin >> std::ws, username);
+
+        std::cout << "Enter fullname: ";
+        std::getline(std::cin >> std::ws, fullname);
+
+        if (IsUserExist(user_list, username)) {
+            throw std::runtime_error("Username '" + username + "' has been used!");
+        }
+
+        InsertUserLast(user_list, CreateUserElement({
+            .username = std::move(username),
+            .fullname = std::move(fullname)
+        }));
+    }}));
+
+    AddMenuItem(menu, CreateMenuItem({"2", "Show users", [&]() {
+        Stack stack;
+        CreateStack(stack);
+        LoadUserListToStack(user_list, stack);
+
+        std::cout << "\nShowing Users" << std::endl;
+
+        while (!IsStackEmpty(stack)) {
+            UserAddress user = static_cast<UserAddress>(TopStack(stack));
+            PopStack(stack);
+
+            std::cout << "Username: " << user->info.username << std::endl;
+            std::cout << "Fullname: " << user->info.fullname << std::endl;
+
+            if (!IsStackEmpty(stack)) {
+                std::cout << std::endl;
+            }
+        }
+
+        DestroyStack(stack);
+    }}));
+
+    AddMenuItem(menu, CreateMenuItem({"3", "exit", [&]() {
+        running = false;
+    }}));
 }
 
 void AppRun() {
-    Stack user_stack;
-    CreateStack(user_stack);
+    while (running) {
+        try {
+            DisplayMenu(menu);
 
-    LoadUserListToStack(user_list, user_stack);
+            std::string choice;
+            std::cout << "Choose menu: ";
+            std::getline(std::cin >> std::ws, choice);
 
-    while (!IsStackEmpty(user_stack)) {
-        UserAddress user = static_cast<UserAddress>(TopStack(user_stack));
-        PopStack(user_stack);
-
-        std::cout << "Username: " << user->info.username << std::endl;
-        std::cout << "Fullname: " << user->info.fullname << std::endl;
-        
-        if (!IsStackEmpty(user_stack)) {
-            std::cout << std::endl;
+            SelectMenuItem(menu, choice);
+        } catch (std::exception &e) {
+            std::cerr << e.what() << std::endl;
         }
-    }
 
-    DestroyStack(user_stack);
+        std::cout << std::endl;
+    }
 }
 
 void AppQuit() {
     DestroyGenreList(genre_list);
     DestroySongTree(song_root);
     DestroyUserList(user_list);
+    DestroyMenu(menu);
 }
