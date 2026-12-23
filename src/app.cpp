@@ -4,13 +4,16 @@
 #include "genre.h"
 #include "player.h"
 #include "stack.h"
+#include "menu.h"
 
+#include <exception>
 #include <iostream>
 #include <iomanip>
 #include <sstream>
 #include <string>
 #include <stdexcept>
 
+Menu menu;
 UserList user_list;
 GenreList genre_list;
 SongAddress song_root = nullptr;
@@ -676,18 +679,75 @@ void loadInitialData() {
 
 // APPLICATION
 
+bool running;
+
 void AppInit() {
+    CreateMenu(menu);
     CreateUserList(user_list);
     CreateSongTree(song_root);
     CreateGenreList(genre_list);
+}
 
+<<<<<<< HEAD
     loadInitialData();
 
     running = true;
+=======
+void AppSetup() {
+    running = true;
+
+    AddMenuItem(menu, CreateMenuItem({"1", "Insert user", [&]() {
+        std::string username, fullname;
+
+        std::cout << "\nForm Insert User" << std::endl;
+
+        std::cout << "Enter username: ";
+        std::getline(std::cin >> std::ws, username);
+
+        std::cout << "Enter fullname: ";
+        std::getline(std::cin >> std::ws, fullname);
+
+        if (IsUserExist(user_list, username)) {
+            throw std::runtime_error("Username '" + username + "' has been used!");
+        }
+
+        InsertUserLast(user_list, CreateUserElement({
+            .username = std::move(username),
+            .fullname = std::move(fullname)
+        }));
+    }}));
+
+    AddMenuItem(menu, CreateMenuItem({"2", "Show users", [&]() {
+        Stack stack;
+        CreateStack(stack);
+        LoadUserListToStack(user_list, stack);
+
+        std::cout << "\nShowing Users" << std::endl;
+
+        while (!IsStackEmpty(stack)) {
+            UserAddress user = static_cast<UserAddress>(TopStack(stack));
+            PopStack(stack);
+
+            std::cout << "Username: " << user->info.username << std::endl;
+            std::cout << "Fullname: " << user->info.fullname << std::endl;
+
+            if (!IsStackEmpty(stack)) {
+                std::cout << std::endl;
+            }
+        }
+
+        DestroyStack(stack);
+    }}));
+
+    AddMenuItem(menu, CreateMenuItem({"3", "exit", [&]() {
+        running = false;
+    }}));
+>>>>>>> a835d034ee3d5ac19ba5c5a411b0fea17a32916e
 }
 
 void AppRun() {
     while (running) {
+<<<<<<< HEAD
         std::cout << "\n==========================================\n";
         std::cout << "     MUSIC STREAMING PLAYLIST SYSTEM\n";
         std::cout << "==========================================\n";
@@ -763,13 +823,33 @@ void AppRun() {
         } catch (const std::exception &error) {
             std::cout << "[ERROR] " << error.what() << '\n';
         }
+=======
+        try {
+            DisplayMenu(menu);
+
+            std::string choice;
+            std::cout << "Choose menu: ";
+            std::getline(std::cin >> std::ws, choice);
+
+            SelectMenuItem(menu, choice);
+        } catch (std::exception &e) {
+            std::cerr << e.what() << std::endl;
+        }
+
+        std::cout << std::endl;
+>>>>>>> a835d034ee3d5ac19ba5c5a411b0fea17a32916e
     }
 }
 
 void AppQuit() {
     DestroyUserList(user_list);
+<<<<<<< HEAD
     DestroySongTree(song_root);
     DestroyGenreList(genre_list);
 
     running = false;
 }
+=======
+    DestroyMenu(menu);
+}
+>>>>>>> a835d034ee3d5ac19ba5c5a411b0fea17a32916e

@@ -2,6 +2,7 @@
 
 int main() {
     AppInit();
+    AppSetup();
     AppRun();
     AppQuit();
 
