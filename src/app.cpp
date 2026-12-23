@@ -634,34 +634,34 @@ void loadInitialData() {
     // USER
 
     InsertUserLast(user_list, CreateUserElement({
-        "dimas", "Dimas Pratama"
+        "idhar", "Idhar Krisnayudha"
     }));
 
     InsertUserLast(user_list, CreateUserElement({
-        "alya", "Alya Putri"
+        "bumi", "R Bhumi Niscala"
     }));
 
     InsertUserLast(user_list, CreateUserElement({
-        "bima", "Bima Saputra"
+        "jonathan", "Jonathan Gilbert Marpaung"
     }));
 
     // PLAYLIST
 
-    AddUserPlaylist(user_list, song_root, "dimas", "S001");
-    AddUserPlaylist(user_list, song_root, "dimas", "S002");
-    AddUserPlaylist(user_list, song_root, "dimas", "S005");
+    AddUserPlaylist(user_list, song_root, "idhar", "S001");
+    AddUserPlaylist(user_list, song_root, "idhar", "S002");
+    AddUserPlaylist(user_list, song_root, "idhar", "S005");
 
-    AddUserPlaylist(user_list, song_root, "alya", "S002");
-    AddUserPlaylist(user_list, song_root, "alya", "S004");
-    AddUserPlaylist(user_list, song_root, "alya", "S007");
+    AddUserPlaylist(user_list, song_root, "bumi", "S002");
+    AddUserPlaylist(user_list, song_root, "bumi", "S004");
+    AddUserPlaylist(user_list, song_root, "bumi", "S007");
 
-    AddUserPlaylist(user_list, song_root, "bima", "S003");
-    AddUserPlaylist(user_list, song_root, "bima", "S006");
-    AddUserPlaylist(user_list, song_root, "bima", "S008");
+    AddUserPlaylist(user_list, song_root, "jonathan", "S003");
+    AddUserPlaylist(user_list, song_root, "jonathan", "S006");
+    AddUserPlaylist(user_list, song_root, "jonathan", "S008");
 
     // ANTREAN AWAL DIMAS
 
-    UserAddress dimas = SearchUser(user_list, "dimas");
+    UserAddress dimas = SearchUser(user_list, "idhar");
 
     PushPlayerQueue(
         dimas->player,
