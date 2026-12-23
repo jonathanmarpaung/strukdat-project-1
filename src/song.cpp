@@ -1,5 +1,4 @@
 #include "song.h"
-
 #include <utility>
 #include <stdexcept>
 
@@ -8,6 +7,8 @@ void CreateSongTree(SongAddress &root) {
 }
 
 void DestroySongTree(SongAddress &root) {
+    SongAddress node;
+
     if (root == nullptr) {
         return;
     }
@@ -15,9 +16,11 @@ void DestroySongTree(SongAddress &root) {
     DestroySongTree(root->left);
     DestroySongTree(root->right);
 
-    SongAddress node = root;
+    DestroyGenreList(root->genres);
+
+    node = root;
     root = nullptr;
-    
+
     delete node;
 }
 
@@ -25,6 +28,9 @@ SongAddress CreateSongNode(SongInfotype info) {
     SongAddress new_song = new SongNode;
 
     new_song->info = std::move(info);
+
+    CreateGenreList(new_song->genres);
+
     new_song->left = nullptr;
     new_song->right = nullptr;
 
@@ -37,8 +43,12 @@ void DestroySongNode(SongAddress root, SongAddress &node) {
     }
 
     if (IsSongExist(root, node->info.id)) {
-        throw std::runtime_error("[DestroySongNode]: Cannot destroy node while still in tree!");
+        throw std::runtime_error(
+            "[DestroySongNode]: Cannot destroy node while still in tree!"
+        );
     }
+
+    DestroyGenreList(node->genres);
 
     delete node;
     node = nullptr;
@@ -96,40 +106,31 @@ void RemoveCaseOne(SongAddress &root, SongAddress &removed_song) {
 void RemoveCaseTwo(SongAddress &root, SongAddress &removed_song) {
     removed_song = root;
     root = root->left;
-
-    // clear connection to other node
     removed_song->left = nullptr;
 }
 
 void RemoveCaseThree(SongAddress &root, SongAddress &removed_song) {
     removed_song = root;
     root = root->right;
-
-    // clear connection to other node
     removed_song->right = nullptr;
 }
 
 void RemoveCaseFour(SongAddress &root, SongAddress &removed_song) {
-    SongAddress &min_ref = FindMinSongNode(root->right);
-    SongAddress successor;
+    SongAddress &successor_ref = FindMinSongNode(root->right);
 
-    // detach successor from its old position (it has no left child)
-    if (removed_song->right == nullptr) {
-        RemoveCaseOne(min_ref, successor);
-    } else {
-        RemoveCaseThree(min_ref, successor);
-    }
+    SongAddress successor = successor_ref;
 
-    // replace root with successor
-    removed_song = root;    
-    root->left = removed_song->left;
-    root->right = removed_song->right;
+    successor_ref = successor->right;
+
+    removed_song = root;
+
+    successor->left = root->left;
+    successor->right = root->right;
+
     root = successor;
 
-    // clear connections to other nodes
     removed_song->left = nullptr;
     removed_song->right = nullptr;
-
 }
 
 void RemoveSong(SongAddress &root, SongAddress &removed_song, std::string_view id) {
@@ -137,17 +138,11 @@ void RemoveSong(SongAddress &root, SongAddress &removed_song, std::string_view i
         throw std::runtime_error("[RemoveSong]: Song with this ID '" + std::string(id) + "' was not found!");
     }
 
-    if (root == nullptr) {
-        return;
-    }
-
     if (id < root->info.id) {
-        return RemoveSong(root->left, removed_song, id);
+        RemoveSong(root->left, removed_song, id);
     } else if (id > root->info.id) {
-        return RemoveSong(root->right, removed_song, id);
-    }
-
-    if (root->left == nullptr && root->right == nullptr) {
+        RemoveSong(root->right, removed_song, id);
+    } else if (root->left == nullptr && root->right == nullptr) {
         RemoveCaseOne(root, removed_song);
     } else if (root->right == nullptr) {
         RemoveCaseTwo(root, removed_song);
@@ -158,7 +153,8 @@ void RemoveSong(SongAddress &root, SongAddress &removed_song, std::string_view i
     }
 }
 
-void AddSongGenre(SongAddress song_root, const GenreList &genre_list, std::string_view song_id, std::string_view genre_id) {
+void AddSongGenre(SongAddress song_root, const GenreList &genre_list,
+                  std::string_view song_id, std::string_view genre_id) {
     SongAddress song = SearchSong(song_root, song_id);
     if (song == nullptr) {
         throw std::runtime_error(
@@ -183,7 +179,8 @@ void AddSongGenre(SongAddress song_root, const GenreList &genre_list, std::strin
     InsertGenreLast(song->genres, song_genre);
 }
 
-void RemoveSongGenre(SongAddress song_root, std::string_view song_id, std::string_view genre_id) {
+void RemoveSongGenre(SongAddress song_root, std::string_view song_id,
+                     std::string_view genre_id) {
     SongAddress song = SearchSong(song_root, song_id);
     if (song == nullptr) {
         throw std::runtime_error(
@@ -191,11 +188,11 @@ void RemoveSongGenre(SongAddress song_root, std::string_view song_id, std::strin
         );
     }
 
-    GenreAddress prev_genre = nullptr;
+    GenreAddress previous_genre = nullptr;
     GenreAddress target_genre = song->genres.first;
 
     while (target_genre != nullptr && target_genre->info.id != genre_id) {
-        prev_genre = target_genre;
+        previous_genre = target_genre;
         target_genre = target_genre->next;
     }
 
@@ -206,10 +203,10 @@ void RemoveSongGenre(SongAddress song_root, std::string_view song_id, std::strin
     }
 
     GenreAddress removed_genre = nullptr;
-    if (prev_genre == nullptr) {
+    if (previous_genre == nullptr) {
         RemoveGenreFirst(song->genres, removed_genre);
     } else {
-        RemoveGenreAfter(song->genres, prev_genre, removed_genre);
+        RemoveGenreAfter(song->genres, previous_genre, removed_genre);
     }
 
     DestroyGenreElement(song->genres, removed_genre);
@@ -221,9 +218,6 @@ void LoadSongTreeToStack(SongAddress root, Stack &stack) {
     }
 
     LoadSongTreeToStack(root->left, stack);
-    PushStack(
-        stack,
-        CreateStackElement(static_cast<StackInfotype>(root))
-    );
+    PushStack(stack, CreateStackElement(static_cast<StackInfotype>(root)));
     LoadSongTreeToStack(root->right, stack);
 }

@@ -132,7 +132,7 @@ void AddUserPlaylist(UserList &list, SongAddress song_root, std::string_view use
  *       and a song with the given id exists in user->playlist.
  * F.S : The matching song node is removed from user->playlist and deallocated.
  */
-void RemoveUserPlaylist(UserList &list, std::string username, std::string_view id);
+void RemoveUserPlaylist(UserList &list, std::string_view username, std::string_view id);
 
 /**
  * Pushes all user element addresses from the user list onto the stack in list order.
