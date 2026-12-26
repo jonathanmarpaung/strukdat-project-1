@@ -13,6 +13,9 @@ add_executable(strukdat
     src/genre.cpp
     src/player.cpp
     src/stack.cpp
+    src/queue.cpp
+    src/exception.cpp
+    src/utils.cpp
     src/menu.cpp
     src/app.cpp
     src/main.cpp

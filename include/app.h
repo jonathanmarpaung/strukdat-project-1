@@ -7,4 +7,4 @@ void AppRun();
 
 void AppQuit();
 
-#endif // APP_H
+#endif // AKHIR APP_H

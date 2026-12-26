@@ -1,59 +1,68 @@
 #include "stack.h"
+#include "exception.h"
 
-#include <stdexcept>
-
-void CreateStack(Stack &stack) {
+void CreateStack(Stack &stack)
+{
     stack.top = nullptr;
 }
 
-void DestroyStack(Stack &stack) {
-    while (!IsStackEmpty(stack)) {
+void DestroyStack(Stack &stack)
+{
+    while (!IsStackEmpty(stack))
+    {
         PopStack(stack);
     }
 }
 
-bool IsStackEmpty(const Stack &stack) {
+bool IsStackEmpty(const Stack &stack)
+{
     return stack.top == nullptr;
 }
 
-StackAddress CreateStackElement(StackInfotype info) {
-    StackAddress new_stack = new StackElement;
+StackAddress CreateStackElement(StackInfotype info)
+{
+    StackAddress new_element = new StackElement;
+    new_element->info = info;
+    new_element->next = nullptr;
 
-    new_stack->info = info;
-    new_stack->next = nullptr;
-
-    return new_stack;
+    return new_element;
 }
 
-void DestroyStackElement(StackAddress &stack_element) {
+void DestroyStackElement(StackAddress &stack_element)
+{
     delete stack_element;
     stack_element = nullptr;
 }
 
-StackInfotype TopStack(const Stack &stack) {
-    if (IsStackEmpty(stack)) {
-        throw std::runtime_error("[TopStack]: Cannot get top from an empty stack!");
+StackInfotype TopStack(const Stack &stack)
+{
+    if (IsStackEmpty(stack))
+    {
+        ThrowException("TopStack", "Tidak dapat mengambil data dari stack kosong.");
     }
 
     return stack.top->info;
 }
 
-void PushStack(Stack &stack, StackAddress stack_element) {
-    if (stack_element == nullptr) {
-        throw std::invalid_argument("[PushStack]: Stack element cannot be nullptr!");
+void PushStack(Stack &stack, StackAddress stack_element)
+{
+    if (stack_element == nullptr)
+    {
+        ThrowException("PushStack", "Elemen stack tidak boleh kosong.");
     }
 
     stack_element->next = stack.top;
     stack.top = stack_element;
 }
 
-void PopStack(Stack &stack) {
-    if (IsStackEmpty(stack)) {
-        throw std::runtime_error("[PopStack]: Cannot pop from an empty stack!");
+void PopStack(Stack &stack)
+{
+    if (IsStackEmpty(stack))
+    {
+        ThrowException("PopStack", "Tidak dapat menghapus data dari stack kosong.");
     }
 
-    StackAddress top_stack = stack.top;
+    StackAddress removed_element = stack.top;
     stack.top = stack.top->next;
-
-    DestroyStackElement(top_stack);
+    DestroyStackElement(removed_element);
 }

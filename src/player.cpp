@@ -1,127 +1,182 @@
 #include "player.h"
+#include "exception.h"
 
-#include <stdexcept>
-
-void CreatePlayer(Player &player) {
+void CreatePlayer(Player &player)
+{
     CreatePlayerQueue(player.queue);
     CreateStack(player.history);
 }
 
-void DestroyPlayer(Player &player) {
+void DestroyPlayer(Player &player)
+{
     DestroyPlayerQueue(player.queue);
     DestroyStack(player.history);
 }
 
-void CreatePlayerQueue(PlayerQueue &queue) {
+void CreatePlayerQueue(PlayerQueue &queue)
+{
     queue.first = nullptr;
     queue.last = nullptr;
 }
 
-void DestroyPlayerQueue(PlayerQueue &queue) {
-    PlayerAddress temp_element = nullptr;
-    while (queue.first != nullptr) {
-        temp_element = queue.first;
+void DestroyPlayerQueue(PlayerQueue &queue)
+{
+    PlayerAddress current = nullptr;
+
+    while (queue.first != nullptr)
+    {
+        current = queue.first;
         queue.first = queue.first->next;
-        DestroyPlayerElement(temp_element);
+        DestroyPlayerElement(current);
     }
+
     queue.last = nullptr;
 }
 
-PlayerAddress CreatePlayerElement(SongAddress song) {
-    if (song == nullptr) {
-        throw std::invalid_argument("[CreatePlayerElement]: Song cannot be nullptr!");
+PlayerAddress CreatePlayerElement(SongAddress song)
+{
+    if (song == nullptr)
+    {
+        ThrowException("CreatePlayerElement", "Alamat lagu tidak boleh kosong.");
     }
 
     PlayerAddress new_element = new PlayerElement;
-
     new_element->song = song;
     new_element->next = nullptr;
     new_element->prev = nullptr;
-    
+
     return new_element;
 }
 
-void DestroyPlayerElement(PlayerAddress &player_element) {
+void DestroyPlayerElement(PlayerAddress &player_element)
+{
     delete player_element;
     player_element = nullptr;
 }
 
-bool IsPlayerQueueEmpty(Player &player) {
+bool IsPlayerQueueEmpty(Player &player)
+{
     return player.queue.first == nullptr && player.queue.last == nullptr;
 }
 
-PlayerAddress TopPlayerQueue(Player &player) {
-    if (IsPlayerQueueEmpty(player)) {
-        throw std::runtime_error("[TopPlayerQueue]: Cannot get top from an empty player queue!");
+PlayerAddress TopPlayerQueue(Player &player)
+{
+    if (IsPlayerQueueEmpty(player))
+    {
+        ThrowException("TopPlayerQueue", "Antrean pemutar masih kosong.");
     }
+
     return player.queue.first;
 }
 
-void PushPlayerQueue(Player &player, SongAddress song) {
-    if (song == nullptr) {
-        throw std::invalid_argument("[PushPlayerQueue]: Song cannot be nullptr!");
-    }
+void PushPlayerQueue(Player &player, SongAddress song)
+{
     PlayerAddress new_element = CreatePlayerElement(song);
-    if (IsPlayerQueueEmpty(player)) {
+
+    if (IsPlayerQueueEmpty(player))
+    {
         player.queue.first = new_element;
         player.queue.last = new_element;
-    } else {
-        player.queue.last->next = new_element;
-        new_element->prev = player.queue.last;
-        player.queue.last = new_element;
+        return;
     }
+
+    player.queue.last->next = new_element;
+    new_element->prev = player.queue.last;
+    player.queue.last = new_element;
 }
 
-void PlayPlayerQueue(Player &player) {
-    if (IsPlayerQueueEmpty(player)) {
-        throw std::runtime_error("[PlayPlayerQueue]: Cannot play from an empty player queue!");
+void PlayPlayerQueue(Player &player)
+{
+    if (IsPlayerQueueEmpty(player))
+    {
+        ThrowException("PlayPlayerQueue", "Tidak ada lagu dalam antrean untuk diputar.");
     }
-    
+
     PlayerAddress played_element = player.queue.first;
     SongAddress played_song = played_element->song;
-    
+
     player.queue.first = player.queue.first->next;
-    if (player.queue.first == nullptr) {
+
+    if (player.queue.first == nullptr)
+    {
         player.queue.last = nullptr;
-    } else {
+    }
+    else
+    {
         player.queue.first->prev = nullptr;
     }
 
     DestroyPlayerElement(played_element);
-    PushStack(
-        player.history, 
-        CreateStackElement(static_cast<StackInfotype>(played_song))
-    );
+    PushStack(player.history, CreateStackElement(static_cast<StackInfotype>(played_song)));
 }
 
-void LoadPlayerHistoryToStack(Player &player, Stack &dest_stack) {
-    Stack temp_stack;
-    CreateStack(temp_stack);
-    
-    StackAddress curr = player.history.top;
-    while (curr != nullptr) {
-        PushStack(temp_stack, CreateStackElement(curr->info));
-        curr = curr->next;
-    }
-    
-    while (!IsStackEmpty(temp_stack)) {
-        StackInfotype song_info = TopStack(temp_stack);
-        PushStack(dest_stack, CreateStackElement(song_info));
-        PopStack(temp_stack);
+void RemovePlayerQueue(Player &player, std::string_view song_id)
+{
+    PlayerAddress current = player.queue.first;
+
+    while (current != nullptr && current->song->info.id != song_id)
+    {
+        current = current->next;
     }
 
-    DestroyStack(temp_stack);
+    if (current == nullptr)
+    {
+        ThrowException("RemovePlayerQueue", "Lagu tidak ditemukan di dalam antrean.");
+    }
+
+    if (current->prev == nullptr)
+    {
+        player.queue.first = current->next;
+    }
+    else
+    {
+        current->prev->next = current->next;
+    }
+
+    if (current->next == nullptr)
+    {
+        player.queue.last = current->prev;
+    }
+    else
+    {
+        current->next->prev = current->prev;
+    }
+
+    current->next = nullptr;
+    current->prev = nullptr;
+    DestroyPlayerElement(current);
 }
 
-int CountDurationPlayer(Player &player) {
+void LoadPlayerHistoryToQueue(const Player &player, Queue &queue)
+{
+    StackAddress current = player.history.top;
+
+    while (current != nullptr)
+    {
+        Enqueue(queue, CreateQueueElement(current->info));
+        current = current->next;
+    }
+}
+
+void ClearPlayerHistory(Player &player)
+{
+    DestroyStack(player.history);
+    CreateStack(player.history);
+}
+
+int CountDurationPlayer(Player &player)
+{
     int total_duration = 0;
-    PlayerAddress curr = player.queue.first;
+    PlayerAddress current = player.queue.first;
 
-    while (curr != nullptr) {
-        if (curr->song != nullptr) {
-            total_duration += curr->song->info.duration;
+    while (current != nullptr)
+    {
+        if (current->song != nullptr)
+        {
+            total_duration += current->song->info.duration;
         }
-        curr = curr->next;
+
+        current = current->next;
     }
 
     return total_duration;

@@ -1,32 +1,32 @@
 #include "song.h"
-#include <utility>
-#include <stdexcept>
+#include "exception.h"
 
-void CreateSongTree(SongAddress &root) {
+#include <utility>
+
+void CreateSongTree(SongAddress &root)
+{
     root = nullptr;
 }
 
-void DestroySongTree(SongAddress &root) {
-    SongAddress node;
-
-    if (root == nullptr) {
+void DestroySongTree(SongAddress &root)
+{
+    if (root == nullptr)
+    {
         return;
     }
 
     DestroySongTree(root->left);
     DestroySongTree(root->right);
-
     DestroyGenreList(root->genres);
 
-    node = root;
+    SongAddress removed_song = root;
     root = nullptr;
-
-    delete node;
+    delete removed_song;
 }
 
-SongAddress CreateSongNode(SongInfotype info) {
+SongAddress CreateSongNode(SongInfotype info)
+{
     SongAddress new_song = new SongNode;
-
     new_song->info = std::move(info);
 
     CreateGenreList(new_song->genres);
@@ -37,142 +37,175 @@ SongAddress CreateSongNode(SongInfotype info) {
     return new_song;
 }
 
-void DestroySongNode(SongAddress root, SongAddress &node) {
-    if (node == nullptr) {
+void DestroySongNode(SongAddress root, SongAddress &node)
+{
+    if (node == nullptr)
+    {
         return;
     }
 
-    if (IsSongExist(root, node->info.id)) {
-        throw std::runtime_error(
-            "[DestroySongNode]: Cannot destroy node while still in tree!"
-        );
+    if (IsSongExist(root, node->info.id))
+    {
+        ThrowException("DestroySongNode", "Simpul lagu masih berada di dalam pohon.");
     }
 
     DestroyGenreList(node->genres);
-
     delete node;
     node = nullptr;
 }
 
-SongAddress SearchSong(SongAddress root, std::string_view id) {
-    if (root == nullptr) {
+SongAddress SearchSong(SongAddress root, std::string_view id)
+{
+    if (root == nullptr)
+    {
         return nullptr;
     }
 
-    if (id == root->info.id) {
+    if (id == root->info.id)
+    {
         return root;
-    } else if (id < root->info.id) {
-        return SearchSong(root->left, id);
-    } else {
-        return SearchSong(root->right, id);
     }
+
+    if (id < root->info.id)
+    {
+        return SearchSong(root->left, id);
+    }
+
+    return SearchSong(root->right, id);
 }
 
-bool IsSongExist(SongAddress root, std::string_view id) {
+bool IsSongExist(SongAddress root, std::string_view id)
+{
     return SearchSong(root, id) != nullptr;
 }
 
-void InsertSong(SongAddress &root, SongAddress song) {
-    if (song == nullptr) {
-        throw std::invalid_argument("[InsertSong]: Song node cannot be nullptr!");
+void InsertSong(SongAddress &root, SongAddress song)
+{
+    if (song == nullptr)
+    {
+        ThrowException("InsertSong", "Simpul lagu tidak boleh kosong.");
     }
 
-    if (root == nullptr) {
+    if (root == nullptr)
+    {
         root = song;
         return;
     }
 
-    if (song->info.id == root->info.id) {
-        throw std::runtime_error("[InsertSong]: Song with this ID already exists!");
-    } else if (song->info.id < root->info.id) {
+    if (song->info.id == root->info.id)
+    {
+        ThrowException("InsertSong", "ID lagu sudah digunakan.");
+    }
+
+    if (song->info.id < root->info.id)
+    {
         InsertSong(root->left, song);
-    } else {
+    }
+    else
+    {
         InsertSong(root->right, song);
     }
 }
 
-SongAddress &FindMinSongNode(SongAddress &root) {
-    if (root != nullptr && root->left != nullptr) {
+SongAddress &FindMinSongNode(SongAddress &root)
+{
+    if (root != nullptr && root->left != nullptr)
+    {
         return FindMinSongNode(root->left);
     }
+
     return root;
 }
 
-void RemoveCaseOne(SongAddress &root, SongAddress &removed_song) {
+void RemoveCaseOne(SongAddress &root, SongAddress &removed_song)
+{
     removed_song = root;
     root = nullptr;
 }
 
-void RemoveCaseTwo(SongAddress &root, SongAddress &removed_song) {
+void RemoveCaseTwo(SongAddress &root, SongAddress &removed_song)
+{
     removed_song = root;
     root = root->left;
     removed_song->left = nullptr;
 }
 
-void RemoveCaseThree(SongAddress &root, SongAddress &removed_song) {
+void RemoveCaseThree(SongAddress &root, SongAddress &removed_song)
+{
     removed_song = root;
     root = root->right;
     removed_song->right = nullptr;
 }
 
-void RemoveCaseFour(SongAddress &root, SongAddress &removed_song) {
-    SongAddress &successor_ref = FindMinSongNode(root->right);
+void RemoveCaseFour(SongAddress &root, SongAddress &removed_song)
+{
+    SongAddress &successor_reference = FindMinSongNode(root->right);
+    SongAddress successor = successor_reference;
 
-    SongAddress successor = successor_ref;
-
-    successor_ref = successor->right;
-
+    successor_reference = successor->right;
     removed_song = root;
 
     successor->left = root->left;
     successor->right = root->right;
-
     root = successor;
 
     removed_song->left = nullptr;
     removed_song->right = nullptr;
 }
 
-void RemoveSong(SongAddress &root, SongAddress &removed_song, std::string_view id) {
-    if (root == nullptr) {
-        throw std::runtime_error("[RemoveSong]: Song with this ID '" + std::string(id) + "' was not found!");
+void RemoveSong(SongAddress &root, SongAddress &removed_song, std::string_view id)
+{
+    if (root == nullptr)
+    {
+        ThrowException("RemoveSong", "Lagu dengan ID '" + std::string(id) + "' tidak ditemukan.");
     }
 
-    if (id < root->info.id) {
+    if (id < root->info.id)
+    {
         RemoveSong(root->left, removed_song, id);
-    } else if (id > root->info.id) {
+    }
+    else if (id > root->info.id)
+    {
         RemoveSong(root->right, removed_song, id);
-    } else if (root->left == nullptr && root->right == nullptr) {
+    }
+    else if (root->left == nullptr && root->right == nullptr)
+    {
         RemoveCaseOne(root, removed_song);
-    } else if (root->right == nullptr) {
+    }
+    else if (root->right == nullptr)
+    {
         RemoveCaseTwo(root, removed_song);
-    } else if (root->left == nullptr) {
+    }
+    else if (root->left == nullptr)
+    {
         RemoveCaseThree(root, removed_song);
-    } else {
+    }
+    else
+    {
         RemoveCaseFour(root, removed_song);
     }
 }
 
 void AddSongGenre(SongAddress song_root, const GenreList &genre_list,
-                  std::string_view song_id, std::string_view genre_id) {
+                  std::string_view song_id, std::string_view genre_id)
+{
     SongAddress song = SearchSong(song_root, song_id);
-    if (song == nullptr) {
-        throw std::runtime_error(
-            "[AddSongGenre]: Song ID '" + std::string(song_id) + "' does not exist!"
-        );
+
+    if (song == nullptr)
+    {
+        ThrowException("AddSongGenre", "Lagu dengan ID '" + std::string(song_id) + "' tidak ditemukan.");
     }
 
     GenreAddress genre = SearchGenre(genre_list, genre_id);
-    if (genre == nullptr) {
-        throw std::runtime_error(
-            "[AddSongGenre]: Genre ID '" + std::string(genre_id) + "' does not exist!"
-        );
+
+    if (genre == nullptr)
+    {
+        ThrowException("AddSongGenre", "Genre dengan ID '" + std::string(genre_id) + "' tidak ditemukan.");
     }
 
-    if (IsGenreExist(song->genres, genre_id)) {
-        throw std::runtime_error(
-            "[AddSongGenre]: Genre ID '" + std::string(genre_id) + "' is already assigned to this song!"
-        );
+    if (IsGenreExist(song->genres, genre_id))
+    {
+        ThrowException("AddSongGenre", "Genre tersebut sudah terhubung ke lagu ini.");
     }
 
     GenreAddress song_genre = CreateGenreElement(genre->info);
@@ -180,44 +213,51 @@ void AddSongGenre(SongAddress song_root, const GenreList &genre_list,
 }
 
 void RemoveSongGenre(SongAddress song_root, std::string_view song_id,
-                     std::string_view genre_id) {
+                     std::string_view genre_id)
+{
     SongAddress song = SearchSong(song_root, song_id);
-    if (song == nullptr) {
-        throw std::runtime_error(
-            "[RemoveSongGenre]: Song ID '" + std::string(song_id) + "' does not exist!"
-        );
+
+    if (song == nullptr)
+    {
+        ThrowException("RemoveSongGenre", "Lagu dengan ID '" + std::string(song_id) + "' tidak ditemukan.");
     }
 
     GenreAddress previous_genre = nullptr;
     GenreAddress target_genre = song->genres.first;
 
-    while (target_genre != nullptr && target_genre->info.id != genre_id) {
+    while (target_genre != nullptr && target_genre->info.id != genre_id)
+    {
         previous_genre = target_genre;
         target_genre = target_genre->next;
     }
 
-    if (target_genre == nullptr) {
-        throw std::runtime_error(
-            "[RemoveSongGenre]: Genre ID '" + std::string(genre_id) + "' does not exist in this song!"
-        );
+    if (target_genre == nullptr)
+    {
+        ThrowException("RemoveSongGenre", "Genre tersebut tidak terhubung ke lagu ini.");
     }
 
     GenreAddress removed_genre = nullptr;
-    if (previous_genre == nullptr) {
+
+    if (previous_genre == nullptr)
+    {
         RemoveGenreFirst(song->genres, removed_genre);
-    } else {
+    }
+    else
+    {
         RemoveGenreAfter(song->genres, previous_genre, removed_genre);
     }
 
     DestroyGenreElement(song->genres, removed_genre);
 }
 
-void LoadSongTreeToStack(SongAddress root, Stack &stack) {
-    if (root == nullptr) {
+void LoadSongTreeToQueue(SongAddress root, Queue &queue)
+{
+    if (root == nullptr)
+    {
         return;
     }
 
-    LoadSongTreeToStack(root->left, stack);
-    PushStack(stack, CreateStackElement(static_cast<StackInfotype>(root)));
-    LoadSongTreeToStack(root->right, stack);
+    LoadSongTreeToQueue(root->left, queue);
+    Enqueue(queue, CreateQueueElement(static_cast<QueueInfotype>(root)));
+    LoadSongTreeToQueue(root->right, queue);
 }

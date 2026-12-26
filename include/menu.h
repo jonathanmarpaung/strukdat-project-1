@@ -2,14 +2,15 @@
 #define MENU_H
 
 #include <string>
-#include <functional>
+#include <string_view>
 
 typedef struct MenuItem *MenuAddress;
+typedef void (*MenuAction)();
 
 struct MenuInfotype {
     std::string id;
     std::string label;
-    std::function<void()> action;
+    MenuAction action;
 };
 
 struct MenuItem {
@@ -21,68 +22,34 @@ struct Menu {
     MenuAddress list;
 };
 
-/**
- * Initializes an empty menu list.
- * I.S : menu is uninitialized or contains an arbitrary pointer.
- * F.S : menu is empty (menu.list == nullptr).
- */
+// Membuat daftar menu dalam keadaan kosong.
 void CreateMenu(Menu &menu);
 
-/**
- * Removes and deallocates all items in the menu.
- * I.S : menu may be empty or contain one or more items.
- * F.S : All menu items are deallocated and menu is empty (menu.list == nullptr).
- */
+// Menghapus seluruh elemen menu.
 void DestroyMenu(Menu &menu);
 
-/**
- * Checks whether the menu contains any items.
- */
+// Memeriksa apakah menu kosong.
 bool IsMenuEmpty(const Menu &menu);
 
-/**
- * Allocates and returns a new MenuItem initialized with the given info,
- * with next set to nullptr.
- */
+// Membuat elemen menu baru.
 MenuAddress CreateMenuItem(MenuInfotype info);
 
-/**
- * Deallocates a detached MenuItem and resets its pointer to nullptr.
- * I.S : menu_item is a valid detached item (not present in menu) or nullptr.
- * F.S : Memory allocated for menu_item is freed and menu_item is set to nullptr.
- */
+// Menghapus elemen menu yang sudah dilepaskan dari daftar.
 void DestroyMenuItem(const Menu &menu, MenuAddress &menu_item);
 
-/**
- * Searches the menu for an item matching the given id and returns its address,
- * or nullptr if not found.
- */
+// Mencari elemen menu berdasarkan ID.
 MenuAddress SearchMenuItem(const Menu &menu, std::string_view id);
 
-/**
- * Checks whether a menu item with the given id exists in the menu.
- */
+// Memeriksa keberadaan elemen menu berdasarkan ID.
 bool IsMenuItemExist(const Menu &menu, std::string_view id);
 
-/**
- * Appends a new menu item to the end of the menu list.
- * I.S : menu is a valid Menu and menu_item is a valid allocated item with a unique id.
- * F.S : menu_item is added to the end of menu.list.
- */
+// Menambahkan elemen ke akhir daftar menu.
 void AddMenuItem(Menu &menu, MenuAddress menu_item);
 
-/**
- * Prints all menu items to standard output in order.
- * I.S : menu is a valid Menu (may be empty).
- * F.S : Each menu item's id and label are displayed on the console.
- */
+// Menampilkan seluruh elemen menu sesuai urutan.
 void DisplayMenu(const Menu &menu);
 
-/**
- * Finds the menu item matching the given id and executes its action callback.
- * I.S : menu is a valid Menu and an item with the given id exists in menu.
- * F.S : The matching menu item's action callback is executed.
- */
+// Mencari elemen menu berdasarkan ID lalu menjalankan aksinya.
 void SelectMenuItem(const Menu &menu, std::string_view id);
 
-#endif // MENU_H
+#endif // AKHIR MENU_H

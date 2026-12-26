@@ -1,41 +1,53 @@
 #include "menu.h"
+#include "exception.h"
 
 #include <iostream>
-#include <stdexcept>
+#include <utility>
 
-void CreateMenu(Menu &menu) {
+void CreateMenu(Menu &menu)
+{
     menu.list = nullptr;
 }
 
-void DestroyMenu(Menu &menu) {
-    MenuAddress temp_item = nullptr;
-    while (!IsMenuEmpty(menu)) {
-        temp_item = menu.list;
+void DestroyMenu(Menu &menu)
+{
+    MenuAddress removed_item = nullptr;
+
+    while (!IsMenuEmpty(menu))
+    {
+        removed_item = menu.list;
         menu.list = menu.list->next;
-        temp_item->next = nullptr;
-        DestroyMenuItem(menu, temp_item);
+        removed_item->next = nullptr;
+        DestroyMenuItem(menu, removed_item);
     }
 }
 
-bool IsMenuEmpty(const Menu &menu) {
+bool IsMenuEmpty(const Menu &menu)
+{
     return menu.list == nullptr;
 }
 
-MenuAddress CreateMenuItem(MenuInfotype info) {
+MenuAddress CreateMenuItem(MenuInfotype info)
+{
     MenuAddress new_menu = new MenuItem;
     new_menu->info = std::move(info);
     new_menu->next = nullptr;
+
     return new_menu;
 }
 
-void DestroyMenuItem(const Menu &menu, MenuAddress &menu_item) {
-    if (menu_item == nullptr) {
+void DestroyMenuItem(const Menu &menu, MenuAddress &menu_item)
+{
+    if (menu_item == nullptr)
+    {
         return;
-
     }
-    for (MenuAddress curr = menu.list; curr != nullptr; curr = curr->next) {
-        if (curr == menu_item) {
-            throw std::runtime_error("[DestroyMenuItem]: Cannot destroy item while still in menu!");
+
+    for (MenuAddress current = menu.list; current != nullptr; current = current->next)
+    {
+        if (current == menu_item)
+        {
+            ThrowException("DestroyMenuItem", "Elemen tidak dapat dihapus selama masih berada di menu.");
         }
     }
 
@@ -43,58 +55,80 @@ void DestroyMenuItem(const Menu &menu, MenuAddress &menu_item) {
     menu_item = nullptr;
 }
 
-MenuAddress SearchMenuItem(const Menu &menu, std::string_view id) {
-    MenuAddress menu_iteration = menu.list;
-    while (menu_iteration != nullptr && menu_iteration->info.id != id) {
-        menu_iteration = menu_iteration->next;
+MenuAddress SearchMenuItem(const Menu &menu, std::string_view id)
+{
+    MenuAddress current = menu.list;
+
+    while (current != nullptr && current->info.id != id)
+    {
+        current = current->next;
     }
-    return menu_iteration;
+
+    return current;
 }
 
-bool IsMenuItemExist(const Menu &menu, std::string_view id) {
+bool IsMenuItemExist(const Menu &menu, std::string_view id)
+{
     return SearchMenuItem(menu, id) != nullptr;
 }
 
-void AddMenuItem(Menu &menu, MenuAddress menu_item) {
-    if (menu_item == nullptr) {
-        throw std::invalid_argument("[AddMenuItem]: Menu item cannot be nullptr!");
+void AddMenuItem(Menu &menu, MenuAddress menu_item)
+{
+    if (menu_item == nullptr)
+    {
+        ThrowException("AddMenuItem", "Elemen menu tidak boleh kosong.");
     }
 
-    if (IsMenuItemExist(menu, menu_item->info.id)) {
-        throw std::runtime_error("[AddMenuItem]: Menu item with ID '" + menu_item->info.id + "' already exists!");
+    if (IsMenuItemExist(menu, menu_item->info.id))
+    {
+        ThrowException("AddMenuItem", "ID elemen menu sudah digunakan.");
     }
 
-    if (IsMenuEmpty(menu)) {
+    if (IsMenuEmpty(menu))
+    {
         menu.list = menu_item;
-    } else {
-        MenuAddress curr = menu.list;
-        while (curr->next != nullptr) {
-            curr = curr->next;
-        }
-        curr->next = menu_item;
-    }
-}
-
-void DisplayMenu(const Menu &menu) {
-    if (IsMenuEmpty(menu)) {
-        std::cout << "(Menu is empty)\n";
         return;
     }
 
-    MenuAddress curr = menu.list;
-    while (curr != nullptr) {
-        std::cout << "[" << curr->info.id << "] " << curr->info.label << '\n';
-        curr = curr->next;
+    MenuAddress current = menu.list;
+
+    while (current->next != nullptr)
+    {
+        current = current->next;
+    }
+
+    current->next = menu_item;
+}
+
+void DisplayMenu(const Menu &menu)
+{
+    if (IsMenuEmpty(menu))
+    {
+        std::cout << "Menu masih kosong.\n";
+        return;
+    }
+
+    MenuAddress current = menu.list;
+
+    while (current != nullptr)
+    {
+        std::cout << '[' << current->info.id << "] "
+                  << current->info.label << '\n';
+        current = current->next;
     }
 }
 
-void SelectMenuItem(const Menu &menu, std::string_view id) {
+void SelectMenuItem(const Menu &menu, std::string_view id)
+{
     MenuAddress item = SearchMenuItem(menu, id);
-    if (item == nullptr) {
-        throw std::runtime_error("[SelectMenuItem]: Invalid menu option '" + std::string(id) + "'!");
+
+    if (item == nullptr)
+    {
+        ThrowException("SelectMenuItem", "Pilihan menu tidak tersedia.");
     }
 
-    if (item->info.action) {
+    if (item->info.action)
+    {
         item->info.action();
     }
 }

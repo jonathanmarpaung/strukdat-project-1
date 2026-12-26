@@ -1,112 +1,133 @@
 #include "genre.h"
+#include "exception.h"
 
 #include <utility>
-#include <stdexcept>
 
-void CreateGenreList(GenreList &list) {
+void CreateGenreList(GenreList &list)
+{
     list.first = nullptr;
 }
 
-void DestroyGenreList(GenreList &list) {
-    GenreAddress temp_genre;
+void DestroyGenreList(GenreList &list)
+{
+    GenreAddress removed_genre = nullptr;
 
-    while (!IsGenreListEmpty(list)) {
-        RemoveGenreFirst(list, temp_genre);
-        DestroyGenreElement(list, temp_genre);
+    while (!IsGenreListEmpty(list))
+    {
+        RemoveGenreFirst(list, removed_genre);
+        DestroyGenreElement(list, removed_genre);
     }
 }
 
-bool IsGenreListEmpty(GenreList list) {
+bool IsGenreListEmpty(GenreList list)
+{
     return list.first == nullptr;
 }
 
-GenreAddress CreateGenreElement(GenreInfotype info) {
+GenreAddress CreateGenreElement(GenreInfotype info)
+{
     GenreAddress new_genre = new GenreElement;
-
     new_genre->info = std::move(info);
     new_genre->next = nullptr;
 
     return new_genre;
 }
 
-void DestroyGenreElement(GenreList &list, GenreAddress &genre) {
-    if (genre == nullptr) {
+void DestroyGenreElement(GenreList &list, GenreAddress &genre)
+{
+    if (genre == nullptr)
+    {
         return;
     }
 
-    if (IsGenreExist(list, genre->info.id)) {
-        throw std::runtime_error("[DestroyGenreElement]: Cannot destroy genre while still in list!");
+    if (IsGenreExist(list, genre->info.id))
+    {
+        ThrowException("DestroyGenreElement", "Genre masih berada di dalam daftar.");
     }
 
     delete genre;
     genre = nullptr;
 }
 
-GenreAddress SearchGenre(GenreList list, std::string_view id) {
-    GenreAddress genre_iteration = list.first;
+GenreAddress SearchGenre(GenreList list, std::string_view id)
+{
+    GenreAddress current = list.first;
 
-    while (genre_iteration != nullptr && genre_iteration->info.id != id) {
-        genre_iteration = genre_iteration->next;
+    while (current != nullptr && current->info.id != id)
+    {
+        current = current->next;
     }
 
-    return genre_iteration;
+    return current;
 }
 
-bool IsGenreExist(GenreList list, std::string_view id) {
+bool IsGenreExist(GenreList list, std::string_view id)
+{
     return SearchGenre(list, id) != nullptr;
 }
 
-void InsertGenreFirst(GenreList &list, GenreAddress genre) {
-    if (genre == nullptr) {
-        throw std::invalid_argument("[InsertGenreFirst]: Genre cannot be nullptr!");
+void InsertGenreFirst(GenreList &list, GenreAddress genre)
+{
+    if (genre == nullptr)
+    {
+        ThrowException("InsertGenreFirst", "Elemen genre tidak boleh kosong.");
     }
 
-    if (IsGenreListEmpty(list)) {
-        list.first = genre;
-    } else {
-        genre->next = list.first;
-        list.first = genre;
-    }
+    genre->next = list.first;
+    list.first = genre;
 }
 
-void InsertGenreLast(GenreList &list, GenreAddress genre) {
-    if (genre == nullptr) {
-        throw std::invalid_argument("[InsertGenreLast]: Genre cannot be nullptr!");
+void InsertGenreLast(GenreList &list, GenreAddress genre)
+{
+    if (genre == nullptr)
+    {
+        ThrowException("InsertGenreLast", "Elemen genre tidak boleh kosong.");
     }
 
-    if (IsGenreListEmpty(list)) {
+    genre->next = nullptr;
+
+    if (IsGenreListEmpty(list))
+    {
         list.first = genre;
-    } else {
-        GenreAddress genre_iteration = list.first;
-
-        while (genre_iteration->next != nullptr) {
-            genre_iteration = genre_iteration->next;
-        }
-        
-        genre_iteration->next = genre;
+        return;
     }
+
+    GenreAddress current = list.first;
+
+    while (current->next != nullptr)
+    {
+        current = current->next;
+    }
+
+    current->next = genre;
 }
 
-void InserGenreAfter(GenreList &list, GenreAddress &target_genre, GenreAddress genre) {
-    if (target_genre == nullptr) {
-        throw std::invalid_argument("[InserGenreAfter]: Target cannot be nullptr!");
+void InserGenreAfter(GenreList &list, GenreAddress &target_genre, GenreAddress genre)
+{
+    if (target_genre == nullptr)
+    {
+        ThrowException("InserGenreAfter", "Elemen target tidak boleh kosong.");
     }
 
-    if (!IsGenreExist(list, target_genre->info.id)) {
-        throw std::runtime_error("[InserGenreAfter]: Target genre does not belong to this list!");
+    if (!IsGenreExist(list, target_genre->info.id))
+    {
+        ThrowException("InserGenreAfter", "Elemen target bukan bagian dari daftar genre.");
     }
 
-    if (genre == nullptr) {
-        throw std::invalid_argument("[InserGenreAfter]: Genre cannot be nullptr!");
+    if (genre == nullptr)
+    {
+        ThrowException("InserGenreAfter", "Elemen genre baru tidak boleh kosong.");
     }
 
     genre->next = target_genre->next;
     target_genre->next = genre;
 }
 
-void RemoveGenreFirst(GenreList &list, GenreAddress &removed_genre) {
-    if (IsGenreListEmpty(list)) {
-        throw std::runtime_error("[RemoveGenreFirst]: Cannot remove genre from an empty list!");
+void RemoveGenreFirst(GenreList &list, GenreAddress &removed_genre)
+{
+    if (IsGenreListEmpty(list))
+    {
+        ThrowException("RemoveGenreFirst", "Tidak dapat menghapus genre dari daftar kosong.");
     }
 
     removed_genre = list.first;
@@ -114,44 +135,55 @@ void RemoveGenreFirst(GenreList &list, GenreAddress &removed_genre) {
     removed_genre->next = nullptr;
 }
 
-void RemoveGenreLast(GenreList &list, GenreAddress &removed_genre) {
-    if (IsGenreListEmpty(list)) {
-        throw std::runtime_error("[RemoveGenreLast]: Cannot remove genre from an empty list!");
+void RemoveGenreLast(GenreList &list, GenreAddress &removed_genre)
+{
+    if (IsGenreListEmpty(list))
+    {
+        ThrowException("RemoveGenreLast", "Tidak dapat menghapus genre dari daftar kosong.");
     }
 
-    GenreAddress genre_iteration = list.first;
-    GenreAddress prev_genre_iteration = nullptr;
+    GenreAddress current = list.first;
+    GenreAddress previous = nullptr;
 
-    while (genre_iteration->next != nullptr) {
-        prev_genre_iteration = genre_iteration;
-        genre_iteration = genre_iteration->next;
+    while (current->next != nullptr)
+    {
+        previous = current;
+        current = current->next;
     }
 
-    removed_genre = genre_iteration;
+    removed_genre = current;
     removed_genre->next = nullptr;
 
-    if (prev_genre_iteration == nullptr) {
+    if (previous == nullptr)
+    {
         list.first = nullptr;
-    } else {
-        prev_genre_iteration->next = nullptr;
+    }
+    else
+    {
+        previous->next = nullptr;
     }
 }
 
-void RemoveGenreAfter(GenreList &list, GenreAddress &target_genre, GenreAddress &removed_genre) {
-    if (IsGenreListEmpty(list)) {
-        throw std::runtime_error("[RemovedGenreAfter]: Cannot remove genre from an empty list!");
+void RemoveGenreAfter(GenreList &list, GenreAddress &target_genre, GenreAddress &removed_genre)
+{
+    if (IsGenreListEmpty(list))
+    {
+        ThrowException("RemoveGenreAfter", "Daftar genre masih kosong.");
     }
 
-    if (target_genre == nullptr) {
-        throw std::invalid_argument("[RemovedGenreAfter]: Target cannot be nullptr!");
+    if (target_genre == nullptr)
+    {
+        ThrowException("RemoveGenreAfter", "Elemen target tidak boleh kosong.");
     }
 
-    if (!IsGenreExist(list, target_genre->info.id)) {
-        throw std::runtime_error("[RemovedGenreAfter]: Target genre does not belong to this list!");
+    if (!IsGenreExist(list, target_genre->info.id))
+    {
+        ThrowException("RemoveGenreAfter", "Elemen target bukan bagian dari daftar genre.");
     }
 
-    if (target_genre->next == nullptr) {
-        throw std::runtime_error("[RemovedGenreAfter]: Target genre has no next element");
+    if (target_genre->next == nullptr)
+    {
+        ThrowException("RemoveGenreAfter", "Elemen target tidak memiliki elemen setelahnya.");
     }
 
     removed_genre = target_genre->next;
@@ -159,14 +191,13 @@ void RemoveGenreAfter(GenreList &list, GenreAddress &target_genre, GenreAddress 
     removed_genre->next = nullptr;
 }
 
-void LoadGenreListToStack(GenreList &list, Stack &stack) {
-    GenreAddress genre_iteration = list.first;
+void LoadGenreListToQueue(const GenreList &list, Queue &queue)
+{
+    GenreAddress current = list.first;
 
-    while (genre_iteration != nullptr) {
-        PushStack(
-            stack,
-            CreateStackElement(static_cast<StackInfotype>(genre_iteration))
-        );
-        genre_iteration = genre_iteration->next;
+    while (current != nullptr)
+    {
+        Enqueue(queue, CreateQueueElement(static_cast<QueueInfotype>(current)));
+        current = current->next;
     }
 }
