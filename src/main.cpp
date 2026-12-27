@@ -1,9 +1,8 @@
-#include "app.h"
+#include "song.h"
 
-int main() {
-    AppInit();
-    AppRun();
-    AppQuit();
-
+int main(void)
+{
+    
+    
     return 0;
 }

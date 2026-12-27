@@ -2,81 +2,51 @@
 #define USER_H
 
 #include "song.h"
-#include "player.h"
-#include "queue.h"
 
 #include <string>
-#include <string_view>
 
 typedef struct UserElement *UserAddress;
 
-struct UserInfotype {
+struct UserInfotype
+{
     std::string username;
-    std::string fullname;
+    std::string name;
 };
 
-struct UserElement {
+struct UserElement
+{
     UserInfotype info;
     SongAddress playlist;
-    Player player;
     UserAddress next;
     UserAddress prev;
 };
 
-struct UserList {
+struct UserList
+{
     UserAddress first;
     UserAddress last;
 };
 
-// Membuat daftar pengguna dalam keadaan kosong.
-void CreateUserList(UserList &list);
+void createUserList(UserList &user_list);
 
-// Menghapus seluruh pengguna beserta playlist dan data pemutarnya.
-void DestroyUserList(UserList &list);
+bool isUserListEmpty(UserList user_list);
 
-// Memeriksa apakah daftar pengguna kosong.
-bool IsUserListEmpty(UserList list);
+UserAddress createUserElement(std::string username, std::string name);
 
-// Membuat elemen pengguna baru.
-UserAddress CreateUserElement(UserInfotype info);
+UserAddress findUser(UserList user_list, std::string username);
 
-// Menghapus elemen pengguna yang sudah dilepaskan dari daftar.
-void DestroyUserElement(UserList list, UserAddress &user);
+bool isUserExist(UserList user_list, std::string username);
 
-// Mencari pengguna berdasarkan username.
-UserAddress SearchUser(UserList list, std::string_view username);
+void addUserFirst(UserList &user_list, UserAddress user);
 
-// Memeriksa keberadaan pengguna berdasarkan username.
-bool IsUserExist(UserList list, std::string_view username);
+void addUserLast(UserList &user_list, UserAddress user);
 
-// Menambahkan pengguna di awal daftar.
-void InsertUserFirst(UserList &list, UserAddress user);
+void addUserAfter(UserAddress &prec, UserAddress user);
 
-// Menambahkan pengguna di akhir daftar.
-void InsertUserLast(UserList &list, UserAddress user);
+void removeFirstUser(UserList &user_list, UserAddress &out);
 
-// Menambahkan pengguna tepat setelah elemen target.
-void InsertUserAfter(UserList &list, UserAddress &target_user, UserAddress user);
+void removeLastUser(UserList &user_list, UserAddress &out);
 
-// Mengambil dan melepaskan pengguna pertama dari daftar.
-void RemoveUserFirst(UserList &list, UserAddress &removed_user);
+void removeAfterUser(UserAddress &prec, UserAddress &out);
 
-// Mengambil dan melepaskan pengguna terakhir dari daftar.
-void RemoveUserLast(UserList &list, UserAddress &removed_user);
-
-// Mengambil dan melepaskan pengguna setelah elemen target.
-void RemoveUserAfter(UserList &list, UserAddress &target_user, UserAddress &removed_user);
-
-// Menyalin lagu katalog ke playlist pengguna.
-void AddUserPlaylist(UserList &list, SongAddress song_root, std::string_view username, std::string_view id);
-
-// Menghapus lagu dari playlist pengguna.
-void RemoveUserPlaylist(UserList &list, std::string_view username, std::string_view id);
-
-// Menyalin alamat pengguna ke antrean sesuai urutan daftar.
-void LoadUserListToQueue(const UserList &list, Queue &queue);
-
-// Mengambil referensi pemutar milik pengguna.
-Player &GetUserPlayer(const UserList &list, std::string_view username);
-
-#endif
+#endif // USER_H
