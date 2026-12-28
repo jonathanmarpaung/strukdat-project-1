@@ -10,6 +10,7 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 add_executable(zova
     src/user.cpp
     src/song.cpp
+    src/menu.cpp
     src/main.cpp
 )
 
