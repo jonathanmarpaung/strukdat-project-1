@@ -164,7 +164,6 @@ int getMenuResult(MenuList menu_list)
 
         if (isMenuExist(menu_list, menu_selected))
         {
-            invalid = true;
             running = false;
         }
         else

@@ -49,4 +49,6 @@ void removeLastUser(UserList &user_list, UserAddress &out);
 
 void removeAfterUser(UserAddress &prec, UserAddress &out);
 
+void printUserList(UserList user_list);
+
 #endif // USER_H

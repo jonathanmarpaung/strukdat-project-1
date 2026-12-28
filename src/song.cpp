@@ -119,3 +119,24 @@ void removeSong(SongBinTree &song_root, std::string song_id)
         }
     }
 }
+
+void printSongNode(SongBinTree song_root)
+{
+    if (song_root != nullptr)
+    {
+        printSongNode(song_root->left);
+        printf("│ %-8s │ %-24s │ %-20s │ %-8d │\n", song_root->info.id.c_str(), song_root->info.title.c_str(), song_root->info.artist.c_str(), song_root->info.duration);
+        printSongNode(song_root->right);
+    }
+}
+
+void printSongBinTree(SongBinTree song_root)
+{
+    printf("┌──────────┬──────────────────────────┬──────────────────────┬──────────┐\n");
+    printf("│ %-8s │ %-24s │ %-20s │ %-8s │\n", "ID", "Title", "Artist", "Duration");
+    printf("├──────────┼──────────────────────────┼──────────────────────┼──────────┤\n");
+
+    printSongNode(song_root);
+
+    printf("└──────────┴──────────────────────────┴──────────────────────┴──────────┘\n");
+}
