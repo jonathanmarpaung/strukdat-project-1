@@ -15,3 +15,10 @@ add_executable(zova
 )
 
 target_include_directories(zova PRIVATE include)
+
+if(WIN32 AND (CMAKE_C_COMPILER_ID STREQUAL "GNU" OR CMAKE_CXX_COMPILER_ID STREQUAL "GNU"))
+    target_compile_options(zova PRIVATE
+        -finput-charset=UTF-8
+        -fexec-charset=UTF-8
+    )
+endif()
