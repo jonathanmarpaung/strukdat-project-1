@@ -5,6 +5,19 @@
 
 #include <string>
 
+typedef struct PlaylistElement *PlaylistAddress;
+
+struct PlaylistElement
+{
+    std::string song_id;
+    PlaylistAddress next;
+};
+
+struct PlaylistList
+{
+    PlaylistAddress first;
+};
+
 typedef struct UserElement *UserAddress;
 
 struct UserInfotype
@@ -16,7 +29,7 @@ struct UserInfotype
 struct UserElement
 {
     UserInfotype info;
-    SongAddress playlist;
+    PlaylistList playlist;
     UserAddress next;
     UserAddress prev;
 };
@@ -50,5 +63,17 @@ void removeLastUser(UserList &user_list, UserAddress &out);
 void removeAfterUser(UserAddress &prec, UserAddress &out);
 
 void printUserList(UserList user_list);
+
+void createPlaylist(PlaylistList &playlist);
+
+PlaylistAddress findPlaylistSong(PlaylistList playlist, std::string song_id);
+
+void addPlaylistSong(PlaylistList &playlist, std::string song_id);
+
+void removePlaylistSong(PlaylistList &playlist, std::string song_id);
+
+void printPlaylist(PlaylistList playlist, SongBinTree song_root);
+
+int getPlaylistDuration(PlaylistList playlist, SongBinTree song_root);
 
 #endif // USER_H

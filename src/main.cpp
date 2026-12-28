@@ -3,7 +3,7 @@
 
 #include <iostream>
 
-#if defined(_WIN32) || defined(_WIN64)
+#ifdef _WIN32
 #include <windows.h>
 #endif
 
