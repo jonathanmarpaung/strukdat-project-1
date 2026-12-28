@@ -11,6 +11,7 @@ int main(void)
     addMenuLast(menu_list, createMenuElement(1, "User"));
     addMenuLast(menu_list, createMenuElement(2, "Song"));
     
+    std::cout << getMenuResult(menu_list) << std::endl;
 
     return 0;
 }

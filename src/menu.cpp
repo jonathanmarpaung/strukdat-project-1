@@ -171,6 +171,8 @@ int getMenuResult(MenuList menu_list)
         {
             invalid = true;
         }
+
+        printf("\n");
     }
 
     return menu_selected;
