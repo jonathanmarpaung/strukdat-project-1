@@ -125,3 +125,22 @@ void removeAfterUser(UserAddress &prec, UserAddress &out)
     out->next = nullptr;
     out->prev = nullptr;
 }
+
+void printUserList(UserList user_list)
+{
+    UserAddress curr;
+
+    curr = user_list.first;
+
+    printf("┌──────────────────────┬────────────────────────────┐\n");
+    printf("│ %-20s │ %-26s │\n", "Username", "Name");
+    printf("├──────────────────────┼────────────────────────────┤\n");
+
+    while (curr != nullptr)
+    {
+        printf("│ %-20s │ %-26s │\n", curr->info.username.c_str(), curr->info.name.c_str());
+        curr = curr->next;
+    }
+
+    printf("└──────────────────────┴────────────────────────────┘\n");
+}

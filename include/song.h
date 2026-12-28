@@ -31,4 +31,8 @@ void insertSong(SongBinTree &song_root, SongAddress song);
 
 void removeSong(SongBinTree &song_root, std::string song_id);
 
+void printSongNode(SongBinTree song_root);
+
+void printSongBinTree(SongBinTree song_root);
+
 #endif // SONG_H
