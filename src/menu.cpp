@@ -144,6 +144,7 @@ void printMenu(MenuList menu_list)
 int getMenuResult(MenuList menu_list)
 {
     int menu_selected;
+    int scan_status;
     bool running, invalid;
 
     running = true;
@@ -160,9 +161,19 @@ int getMenuResult(MenuList menu_list)
         }
 
         printf("Please enter menu: ");
-        scanf("%d", &menu_selected);
+        scan_status = scanf("%d", &menu_selected);
 
-        if (isMenuExist(menu_list, menu_selected))
+        if (scan_status == EOF)
+        {
+            exit(0);
+        }
+        else if (scan_status != 1)
+        {
+            int ch;
+            while ((ch = getchar()) != '\n' && ch != EOF);
+            invalid = true;
+        }
+        else if (isMenuExist(menu_list, menu_selected))
         {
             running = false;
         }
