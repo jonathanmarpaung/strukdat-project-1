@@ -31,6 +31,7 @@ UserAddress inputUser(UserList user_list)
 {
     UserAddress user;
 
+    printUserList(user_list);
     user = findUser(user_list, inputText("Username: "));
 
     if (user == nullptr)
@@ -45,6 +46,7 @@ SongAddress inputSong(SongBinTree song_root)
 {
     SongAddress song;
 
+    printSongBinTree(song_root);
     song = findSong(song_root, inputText("Song ID: "));
 
     if (song == nullptr)
@@ -53,6 +55,80 @@ SongAddress inputSong(SongBinTree song_root)
     }
 
     return song;
+}
+
+void printSingleUser(UserAddress user)
+{
+    if (user != nullptr)
+    {
+        printf("┌──────────────────────┬────────────────────────────────┐\n");
+        printf("│ %-20s │ %-30s │\n", "Username", "Name");
+        printf("├──────────────────────┼────────────────────────────────┤\n");
+        printf("│ %-20s │ %-30s │\n", 
+               user->info.username.c_str(), 
+               user->info.name.c_str());
+        printf("└──────────────────────┴────────────────────────────────┘\n");
+    }
+}
+
+void printSingleSong(SongAddress song)
+{
+    int minutes, seconds;
+
+    if (song != nullptr)
+    {
+        printf("┌──────────┬──────────────────────────┬──────────────────────┬───────────────────────┐\n");
+        printf("│ %-8s │ %-24s │ %-20s │ %-21s │\n", "ID", "Title", "Artist", "Duration");
+        printf("├──────────┼──────────────────────────┼──────────────────────┼───────────────────────┤\n");
+        
+        printf("│ %-8s │ %-24s │ %-20s │ ", 
+               song->info.id.c_str(), 
+               song->info.title.c_str(), 
+               song->info.artist.c_str());
+        
+        minutes = song->info.duration / 60;
+        seconds = song->info.duration % 60;
+        
+        printf("%-2d minutes %-2d seconds │\n", minutes, seconds);
+        printf("└──────────┴──────────────────────────┴──────────────────────┴───────────────────────┘\n");
+    }
+}
+
+void printSongSaversTable(UserList user_list, SongAddress song)
+{
+    UserAddress user;
+    int total;
+
+    if (song != nullptr)
+    {
+        total = 0;
+        user = user_list.first;
+
+        printf("┌──────────────────────────────────────────────────────────────┐\n");
+        printf("│ Song   : %-51s │\n", song->info.title.c_str());
+        printf("│ Artist : %-51s │\n", song->info.artist.c_str());
+        printf("├──────┬──────────────────────┬────────────────────────────────┤\n");
+        printf("│ %-4s │ %-20s │ %-30s │\n", "No.", "Username", "Name");
+        printf("├──────┼──────────────────────┼────────────────────────────────┤\n");
+
+        while (user != nullptr)
+        {
+            if (findPlaylistSong(user->playlist, song->info.id) != nullptr)
+            {
+                total = total + 1;
+                printf("│ %-4d │ %-20s │ %-30s │\n", 
+                       total, 
+                       user->info.username.c_str(), 
+                       user->info.name.c_str());
+            }
+
+            user = user->next;
+        }
+
+        printf("├──────┴──────────────────────┼────────────────────────────────┤\n");
+        printf("│ %-27s │ %-30d │\n", "Total Users", total);
+        printf("└─────────────────────────────┴────────────────────────────────┘\n");
+    }
 }
 
 void addUser(UserList &user_list)
@@ -75,14 +151,12 @@ void addUser(UserList &user_list)
 
 void searchUser(UserList user_list)
 {
-    UserAddress user;
-
-    user = inputUser(user_list);
+    UserAddress user = inputUser(user_list);
 
     if (user != nullptr)
     {
-        std::cout << "Username: " << user->info.username << std::endl;
-        std::cout << "Name: " << user->info.name << std::endl;
+        clearTerminal();
+        printSingleUser(user);
     }
 }
 
@@ -120,12 +194,11 @@ void removeUser(UserList &user_list)
 
 void showPlaylist(UserList user_list, SongBinTree song_root)
 {
-    UserAddress user;
-
-    user = inputUser(user_list);
+    UserAddress user = inputUser(user_list);
 
     if (user != nullptr)
     {
+        clearTerminal();
         printPlaylist(user->playlist, song_root);
     }
 }
@@ -153,6 +226,7 @@ void addToPlaylist(UserList user_list, SongBinTree song_root)
 
     if (user != nullptr)
     {
+        clearTerminal();
         song = inputSong(song_root);
 
         if (song != nullptr)
@@ -170,7 +244,7 @@ void addToPlaylist(UserList user_list, SongBinTree song_root)
     }
 }
 
-void removeFromPlaylist(UserList user_list)
+void removeFromPlaylist(UserList user_list, SongBinTree song_root)
 {
     UserAddress user;
     std::string id;
@@ -179,6 +253,8 @@ void removeFromPlaylist(UserList user_list)
 
     if (user != nullptr)
     {
+        clearTerminal();
+        printPlaylist(user->playlist, song_root);
         id = inputText("Song ID: ");
 
         if (findPlaylistSong(user->playlist, id) == nullptr)
@@ -218,25 +294,11 @@ void addSong(SongBinTree &song_root)
 void searchSong(SongBinTree song_root)
 {
     SongAddress song = inputSong(song_root);
-    int minutes, seconds;
 
     if (song != nullptr)
     {
-        printf("┌──────────┬──────────────────────────┬──────────────────────┬───────────────────────┐\n");
-        printf("│ %-8s │ %-24s │ %-20s │ %-21s │\n", "ID", "Title", "Artist", "Duration");
-        printf("├──────────┼──────────────────────────┼──────────────────────┼───────────────────────┤\n");
-        
-        printf("│ %-8s │ %-24s │ %-20s │ ", 
-               song->info.id.c_str(), 
-               song->info.title.c_str(), 
-               song->info.artist.c_str());
-        
-        minutes = song->info.duration / 60;
-        seconds = song->info.duration % 60;
-        
-        printf("%-2d minutes %-2d seconds │\n", minutes, seconds);
-        
-        printf("└──────────┴──────────────────────────┴──────────────────────┴───────────────────────┘\n");
+        clearTerminal();
+        printSingleSong(song);
     }
 }
 
@@ -253,7 +315,6 @@ void deleteSong(SongBinTree &song_root, UserList user_list)
         id = song->info.id;
         user = user_list.first;
 
-        // Hapus id lagu dari semua playlist dulu
         while (user != nullptr)
         {
             removePlaylistSong(user->playlist, id);
@@ -267,45 +328,14 @@ void deleteSong(SongBinTree &song_root, UserList user_list)
 
 void showSongSavers(UserList user_list, SongBinTree song_root)
 {
-    SongAddress song;
-    UserAddress user;
-    int total;
-
-    song = inputSong(song_root);
+    SongAddress song = inputSong(song_root);
 
     if (song != nullptr)
     {
-        total = 0;
-        user = user_list.first;
-
-        printf("┌──────────────────────────────────────────────────────────────┐\n");
-        printf("│ Song   : %-51s │\n", song->info.title.c_str());
-        printf("│ Artist : %-51s │\n", song->info.artist.c_str());
-        printf("├──────┬──────────────────────┬────────────────────────────────┤\n");
-        
-        printf("│ %-4s │ %-20s │ %-30s │\n", "No.", "Username", "Name");
-        printf("├──────┼──────────────────────┼────────────────────────────────┤\n");
-
-        while (user != nullptr)
-        {
-            if (findPlaylistSong(user->playlist, song->info.id) != nullptr)
-            {
-                total = total + 1;
-                printf("│ %-4d │ %-20s │ %-30s │\n", 
-                       total, 
-                       user->info.username.c_str(), 
-                       user->info.name.c_str());
-            }
-
-            user = user->next;
-        }
-
-        printf("├──────┴──────────────────────┼────────────────────────────────┤\n");
-        printf("│ %-27s │ %-30d │\n", "Total Users", total);
-        printf("└─────────────────────────────┴────────────────────────────────┘\n");
+        clearTerminal();
+        printSongSaversTable(user_list, song);
     }
 }
-
 
 void runUserMenu(UserList &user_list, SongBinTree song_root)
 {
@@ -340,7 +370,7 @@ void runUserMenu(UserList &user_list, SongBinTree song_root)
         else if (menu_selected == 5) showPlaylist(user_list, song_root);
         else if (menu_selected == 6) showDuration(user_list, song_root);
         else if (menu_selected == 7) addToPlaylist(user_list, song_root);
-        else if (menu_selected == 8) removeFromPlaylist(user_list);
+        else if (menu_selected == 8) removeFromPlaylist(user_list, song_root);
         else running = false;
     }
 }
@@ -409,7 +439,6 @@ int main(void)
     insertSong(song_root, createSongNode("S002", "Cupid", "Fifty Fifty", 175));
     insertSong(song_root, createSongNode("S003", "2001x", "Adrian Khalif", 205));
     insertSong(song_root, createSongNode("S004", "Ghost", "Justin Bieber", 154));
-
 
     running = true;
 
