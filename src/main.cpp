@@ -389,6 +389,8 @@ int main(void)
     SetConsoleOutputCP(CP_UTF8);
 #endif
 
+    clearTerminal();
+
     createMenu(menu_list);
     createUserList(user_list);
     createSongBinTree(song_root);
