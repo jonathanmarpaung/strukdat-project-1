@@ -229,12 +229,13 @@ void printPlaylist(PlaylistList playlist, SongBinTree song_root)
 {
     PlaylistAddress curr;
     SongAddress song;
+    int minutes, seconds;
 
     curr = playlist.first;
 
-    printf("┌──────────┬──────────────────────────┬──────────────────────┬──────────┐\n");
-    printf("│ %-8s │ %-24s │ %-20s │ %-8s │\n", "ID", "Title", "Artist", "Duration");
-    printf("├──────────┼──────────────────────────┼──────────────────────┼──────────┤\n");
+    printf("┌──────────┬──────────────────────────┬──────────────────────┬───────────────────────┐\n");
+    printf("│ %-8s │ %-24s │ %-20s │ %-21s │\n", "ID", "Title", "Artist", "Duration");
+    printf("├──────────┼──────────────────────────┼──────────────────────┼───────────────────────┤\n");
 
     while (curr != nullptr)
     {
@@ -242,13 +243,21 @@ void printPlaylist(PlaylistList playlist, SongBinTree song_root)
 
         if (song != nullptr)
         {
-            printf("│ %-8s │ %-24s │ %-20s │ %-8d │\n", song->info.id.c_str(), song->info.title.c_str(), song->info.artist.c_str(), song->info.duration);
+            printf("│ %-8s │ %-24s │ %-20s │ ", 
+                   song->info.id.c_str(), 
+                   song->info.title.c_str(), 
+                   song->info.artist.c_str());
+
+            minutes = song->info.duration / 60;
+            seconds = song->info.duration % 60;
+
+            printf("%-2d minutes %-2d seconds │\n", minutes, seconds);
         }
 
         curr = curr->next;
     }
 
-    printf("└──────────┴──────────────────────────┴──────────────────────┴──────────┘\n");
+    printf("└──────────┴──────────────────────────┴──────────────────────┴───────────────────────┘\n");
 }
 
 int getPlaylistDuration(PlaylistList playlist, SongBinTree song_root)

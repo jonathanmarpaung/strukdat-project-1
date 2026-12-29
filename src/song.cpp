@@ -122,21 +122,29 @@ void removeSong(SongBinTree &song_root, std::string song_id)
 
 void printSongNode(SongBinTree song_root)
 {
+    int minutes, seconds;
+
     if (song_root != nullptr)
     {
         printSongNode(song_root->left);
-        printf("│ %-8s │ %-24s │ %-20s │ %-8d │\n", song_root->info.id.c_str(), song_root->info.title.c_str(), song_root->info.artist.c_str(), song_root->info.duration);
+        printf("│ %-8s │ %-24s │ %-20s │ ", song_root->info.id.c_str(), song_root->info.title.c_str(), song_root->info.artist.c_str());
+        
+        minutes = song_root->info.duration / 60;
+        seconds = song_root->info.duration % 60;
+        
+        printf("%-2d minutes %-2d seconds │\n", minutes, seconds);
+
         printSongNode(song_root->right);
     }
 }
 
 void printSongBinTree(SongBinTree song_root)
 {
-    printf("┌──────────┬──────────────────────────┬──────────────────────┬──────────┐\n");
-    printf("│ %-8s │ %-24s │ %-20s │ %-8s │\n", "ID", "Title", "Artist", "Duration");
-    printf("├──────────┼──────────────────────────┼──────────────────────┼──────────┤\n");
+    printf("┌──────────┬──────────────────────────┬──────────────────────┬───────────────────────┐\n");
+    printf("│ %-8s │ %-24s │ %-20s │ %-21s │\n", "ID", "Title", "Artist", "Duration");
+    printf("├──────────┼──────────────────────────┼──────────────────────┼───────────────────────┤\n");
 
     printSongNode(song_root);
 
-    printf("└──────────┴──────────────────────────┴──────────────────────┴──────────┘\n");
+    printf("└──────────┴──────────────────────────┴──────────────────────┴───────────────────────┘\n");
 }

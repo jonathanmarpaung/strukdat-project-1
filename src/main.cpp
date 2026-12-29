@@ -1,18 +1,28 @@
 #include "menu.h"
 #include "user.h"
 
+#include <cstdlib>
 #include <iostream>
 
 #ifdef _WIN32
 #include <windows.h>
 #endif
 
+void clearTerminal()
+{
+#ifdef _WIN32
+    std::system("cls");
+#else
+    std::system("clear");
+#endif
+}
+
 std::string inputText(std::string label)
 {
     std::string text;
 
     std::cout << label;
-    std::cin >> text;
+    std::getline(std::cin >> std::ws, text);
 
     return text;
 }
@@ -207,16 +217,26 @@ void addSong(SongBinTree &song_root)
 
 void searchSong(SongBinTree song_root)
 {
-    SongAddress song;
-
-    song = inputSong(song_root);
+    SongAddress song = inputSong(song_root);
+    int minutes, seconds;
 
     if (song != nullptr)
     {
-        std::cout << "ID: " << song->info.id << std::endl;
-        std::cout << "Title: " << song->info.title << std::endl;
-        std::cout << "Artist: " << song->info.artist << std::endl;
-        std::cout << "Duration: " << song->info.duration << " seconds" << std::endl;
+        printf("┌──────────┬──────────────────────────┬──────────────────────┬───────────────────────┐\n");
+        printf("│ %-8s │ %-24s │ %-20s │ %-21s │\n", "ID", "Title", "Artist", "Duration");
+        printf("├──────────┼──────────────────────────┼──────────────────────┼───────────────────────┤\n");
+        
+        printf("│ %-8s │ %-24s │ %-20s │ ", 
+               song->info.id.c_str(), 
+               song->info.title.c_str(), 
+               song->info.artist.c_str());
+        
+        minutes = song->info.duration / 60;
+        seconds = song->info.duration % 60;
+        
+        printf("%-2d minutes %-2d seconds │\n", minutes, seconds);
+        
+        printf("└──────────┴──────────────────────────┴──────────────────────┴───────────────────────┘\n");
     }
 }
 
@@ -258,20 +278,34 @@ void showSongSavers(UserList user_list, SongBinTree song_root)
         total = 0;
         user = user_list.first;
 
+        printf("┌──────────────────────────────────────────────────────────────┐\n");
+        printf("│ Song   : %-51s │\n", song->info.title.c_str());
+        printf("│ Artist : %-51s │\n", song->info.artist.c_str());
+        printf("├──────┬──────────────────────┬────────────────────────────────┤\n");
+        
+        printf("│ %-4s │ %-20s │ %-30s │\n", "No.", "Username", "Name");
+        printf("├──────┼──────────────────────┼────────────────────────────────┤\n");
+
         while (user != nullptr)
         {
             if (findPlaylistSong(user->playlist, song->info.id) != nullptr)
             {
-                std::cout << "- " << user->info.username << " (" << user->info.name << ")" << std::endl;
                 total = total + 1;
+                printf("│ %-4d │ %-20s │ %-30s │\n", 
+                       total, 
+                       user->info.username.c_str(), 
+                       user->info.name.c_str());
             }
 
             user = user->next;
         }
 
-        std::cout << "Total users: " << total << std::endl;
+        printf("├──────┴──────────────────────┼────────────────────────────────┤\n");
+        printf("│ %-27s │ %-30d │\n", "Total Users", total);
+        printf("└─────────────────────────────┴────────────────────────────────┘\n");
     }
 }
+
 
 void runUserMenu(UserList &user_list, SongBinTree song_root)
 {
@@ -296,6 +330,8 @@ void runUserMenu(UserList &user_list, SongBinTree song_root)
     while (running)
     {
         menu_selected = getMenuResult(menu_list);
+
+        clearTerminal();
 
         if (menu_selected == 1) addUser(user_list);
         else if (menu_selected == 2) searchUser(user_list);
@@ -330,6 +366,8 @@ void runSongMenu(SongBinTree &song_root, UserList user_list)
     {
         menu_selected = getMenuResult(menu_list);
 
+        clearTerminal();
+
         if (menu_selected == 1) addSong(song_root);
         else if (menu_selected == 2) searchSong(song_root);
         else if (menu_selected == 3) deleteSong(song_root, user_list);
@@ -359,11 +397,25 @@ int main(void)
     addMenuLast(menu_list, createMenuElement(2, "Song"));
     addMenuLast(menu_list, createMenuElement(0, "Exit"));
 
+    // sample user
+    addUserLast(user_list, createUserElement("jonathanmarp", "Jonathan Gilbert Marpaung"));
+    addUserLast(user_list, createUserElement("idhar", "Idhar Krisnayudha"));
+    addUserLast(user_list, createUserElement("bhumi", "R Bhumi Niscala Nirwasita"));
+
+    // sample song
+    insertSong(song_root, createSongNode("S001", "Eyes", "Bazzi", 162));
+    insertSong(song_root, createSongNode("S002", "Cupid", "Fifty Fifty", 175));
+    insertSong(song_root, createSongNode("S003", "2001x", "Adrian Khalif", 205));
+    insertSong(song_root, createSongNode("S004", "Ghost", "Justin Bieber", 154));
+
+
     running = true;
 
     while (running)
     {
         menu_selected = getMenuResult(menu_list);
+
+        clearTerminal();
 
         if (menu_selected == 1) runUserMenu(user_list, song_root);
         else if (menu_selected == 2) runSongMenu(song_root, user_list);
