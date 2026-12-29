@@ -11,8 +11,13 @@ std::string inputText(std::string label)
 {
     std::string text;
 
-    std::cout << label;
-    std::cin >> text;
+   std::cout << label;
+    std::getline(std::cin, text);
+
+    if (text.empty())
+    {
+        std::getline(std::cin, text);
+    }
 
     return text;
 }
@@ -233,7 +238,6 @@ void deleteSong(SongBinTree &song_root, UserList user_list)
         id = song->info.id;
         user = user_list.first;
 
-        // Hapus id lagu dari semua playlist dulu
         while (user != nullptr)
         {
             removePlaylistSong(user->playlist, id);
