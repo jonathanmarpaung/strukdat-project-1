@@ -22,7 +22,7 @@ std::string inputText(std::string label)
     std::string text;
 
     std::cout << label;
-    std::getline(std::cin >> std::ws, text);
+    std::cin >> text;
 
     return text;
 }
